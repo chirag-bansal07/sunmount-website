@@ -42,7 +42,7 @@ export const PRODUCTS = [
           'U-clamp & mid-clamp panel attachment',
           'Compatible with all PV module brands',
         ],
-        applications: ['Commercial rooftop', 'Industrial shed', 'Large residential', 'Warehouse'],
+        applications: ['Commercial rooftop', 'Industrial shed', 'Factory rooftop', 'Warehouse'],
       },
       {
         id: 'mono-70',
@@ -136,7 +136,7 @@ export const PRODUCTS = [
     id: 'mini',
     slug: 'mini-rail',
     name: 'Mini Rail System',
-    short: 'Landscape · Residential',
+    short: 'Landscape · Commercial',
     tag: 'LANDSCAPE',
     badge: 'Cost Effective',
     systemDesc: 'Low-profile compact extrusion for landscape-orientation panels on trapezoidal roofs. Three variants — 100 mm, 70 mm and Short Rail — covering all clearance needs from standard to compact-bay installations.',
@@ -147,7 +147,7 @@ export const PRODUCTS = [
         subtitle: '100 mm Roof Clearance',
         model: 'MiniRail100',
         assemblyModels: [{ label:'End Clamp Assembly', model: 'MiniRail100EndClamp' }, { label:'Mid Clamp Assembly', model: 'MiniRail100MidClamp' }],
-        tagline: 'Standard 100 mm clearance — optimal ventilation for residential & light commercial projects.',
+        tagline: 'Standard 100 mm clearance — optimal ventilation for commercial and light industrial roofs.',
         desc: 'The MiniRail 100mm delivers 100 mm of roof clearance in a compact 68 mm profile height. Landscape panel orientation maximises row width on narrower roofs. Z-clamp and end-clamp attachment accommodates all standard panel frame thicknesses without additional tooling. Rivet-and-EPDM tape base fixing preserves the roof membrane.',
         specs: [
           { label: 'Profile Height',     value: '68 mm' },
@@ -167,7 +167,7 @@ export const PRODUCTS = [
           'Minimal raw material usage — cost-effective',
           'Compatible with all PV module brands',
         ],
-        applications: ['Residential rooftop', 'Light commercial', 'Warehouse', 'Industrial shed'],
+        applications: ['Commercial rooftop', 'Light industrial', 'Warehouse', 'Industrial shed'],
       },
       {
         id: 'mini-70',
@@ -176,7 +176,7 @@ export const PRODUCTS = [
         model: 'MiniRail70',
         assemblyModels: [{ label:'End Clamp Assembly', model: 'MiniRail70EndClamp' }, { label:'Mid Clamp Assembly', model: 'MiniRail70MidClamp' }],
         tagline: 'Compact 70 mm clearance — lower profile for wind-sensitive or aesthetically driven projects.',
-        desc: 'The MiniRail 70mm reduces the mounting height to 70 mm, creating an even lower profile that blends with the roof line. Ideal for sites with strict visual guidelines or higher wind-load requirements. Panel attachment and material specifications are identical to the 100 mm variant. Its cost-efficiency makes it a frequent choice for residential developments.',
+        desc: 'The MiniRail 70mm reduces the mounting height to 70 mm, creating an even lower profile that blends with the roof line. Ideal for sites with strict visual guidelines or higher wind-load requirements. Panel attachment and material specifications are identical to the 100 mm variant. Its cost-efficiency makes it a frequent choice for large commercial and industrial roofs.',
         specs: [
           { label: 'Profile Height',     value: '68 mm' },
           { label: 'Roof Clearance',     value: '70 mm' },
@@ -195,7 +195,7 @@ export const PRODUCTS = [
           'Most cost-effective in the Mini Rail range',
           'Compatible with all PV module brands',
         ],
-        applications: ['Residential rooftop', 'Aesthetics-sensitive site', 'High wind zone', 'Light commercial'],
+        applications: ['Commercial rooftop', 'Aesthetics-sensitive site', 'High wind zone', 'Light industrial'],
       },
       {
         id: 'mini-short',
@@ -204,7 +204,7 @@ export const PRODUCTS = [
         model: 'MiniRailShort',
         assemblyModels: [{ label:'End Clamp Assembly', model: 'MiniRailShortEndClamp' }, { label:'Mid Clamp Assembly', model: 'MiniRailShortMidClamp' }],
         tagline: 'Compact short-span rail for narrow bays, canopies and retrofits — same T-slot, all SunMount clamps compatible.',
-        desc: 'The Short Rail is a compact aluminium extrusion for rooftops where a full-length rail is impractical due to narrow bay widths, limited purlin spans or modular roof layouts. Its reduced length minimises material usage and simplifies logistics while keeping the same T-slot profile that accepts every SunMount U-clamp, Z-clamp and mid-clamp. Ideal for canopies, carports and residential retrofits.',
+        desc: 'The Short Rail is a compact aluminium extrusion for rooftops where a full-length rail is impractical due to narrow bay widths, limited purlin spans or modular roof layouts. Its reduced length minimises material usage and simplifies logistics while keeping the same T-slot profile that accepts every SunMount U-clamp, Z-clamp and mid-clamp. Ideal for canopies, carports and retrofits on commercial and industrial roofs.',
         specs: [
           { label: 'Profile Length',     value: 'Short-span (custom cut)' },
           { label: 'Profile Height',     value: '68 mm' },
@@ -223,7 +223,7 @@ export const PRODUCTS = [
           'Fast installation on compact or retrofit projects',
           'Compatible with all PV module brands',
         ],
-        applications: ['Compact residential', 'Canopy / carport', 'Narrow-bay industrial', 'Retrofit installation'],
+        applications: ['Compact commercial roof', 'Canopy / carport', 'Narrow-bay industrial', 'Retrofit installation'],
       },
     ],
   },
@@ -364,7 +364,7 @@ export const PRODUCTS = [
           'Landscape panel orientation',
           'Compatible with all PV module brands',
         ],
-        applications: ['Standing seam factory', 'Premium commercial', 'Architectural warehouse', 'High-end residential'],
+        applications: ['Standing seam factory', 'Premium commercial', 'Architectural warehouse', 'Industrial plant'],
       },
       {
         id: 'seam-100-pro',
@@ -396,6 +396,7 @@ export const PRODUCTS = [
       },
       {
         id: 'seam-70-t1',
+        patented: true,
         name: 'Standing Seam 70mm Type 1',
         subtitle: 'T2 Profile · 70 mm · Type 1 Clamp',
         model: 'SeamClamp70T1',
@@ -420,10 +421,11 @@ export const PRODUCTS = [
           'Landscape panel orientation',
           'Compatible with all PV module brands',
         ],
-        applications: ['Imported standing seam', 'Premium residential', 'Architectural project', 'Commercial rooftop'],
+        applications: ['Imported standing seam', 'Industrial shed', 'Architectural project', 'Commercial rooftop'],
       },
       {
         id: 'seam-70-t2',
+        patented: true,
         name: 'Standing Seam 70mm Type 2',
         subtitle: 'T2 Profile · 70 mm · Type 2 Clamp',
         model: 'SeamClamp70T2',
@@ -530,7 +532,7 @@ export const PRODUCTS = [
           'Uses existing J-bolt holes on asbestos roofs',
           'Portrait orientation — purlin-mounted',
         ],
-        applications: ['Flat industrial roof', 'Low-pitch residential', 'North/East/West-facing roof', 'Asbestos cement roof'],
+        applications: ['Flat industrial roof', 'Low-pitch commercial roof', 'North/East/West-facing roof', 'Asbestos cement roof'],
       },
     ],
   },
@@ -541,7 +543,7 @@ export const PRODUCTS = [
 ───────────────────────────────────────────────────────────────── */
 export const ACCESSORIES = [
   { name: 'Mid Clamp',      material: 'Aluminium 6063 T6',  image: '/accessories/mid-clamp.webp',     features: ['Quick & easy installation', 'High strength', 'All PV modules'] },
-  { name: 'End Clamp',      material: 'Aluminium 6063 T6',  image: '/accessories/end-clamp.webp',     features: ['Patented 30–35 mm design', 'Fits 30 / 35 / 40 mm modules', 'Strong & long-lasting'] },
+  { name: 'End Clamp',      patented: true, material: 'Aluminium 6063 T6',  image: '/accessories/end-clamp.webp',     features: ['Patented 30–35 mm design', 'Fits 30 / 35 / 40 mm modules', 'Strong & long-lasting'] },
   { name: 'L-Clamp',        material: 'Aluminium 6063 T6',  image: '/accessories/l-clamp.webp',       features: ['Robust construction', 'Universal PV compat.', 'Budget-friendly'] },
   { name: 'T-Nut',          material: 'Aluminium 6063 T6',  image: '/accessories/t-nut.webp',         features: ['Works with all rails', 'High strength', 'Extended lifespan'] },
   { name: 'Rail Cap',       material: 'Aluminium 6063 T6',  image: '/accessories/rail-cap.webp',      features: ['Seals rail ends', 'Clean finish', 'Corrosion resistant'] },

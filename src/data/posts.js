@@ -29,7 +29,7 @@ const BODIES = [
             ['Fixing', 'Rivets and EPDM tape on the sheet crest; structural adhesive optional', 'Rivets and EPDM tape on the sheet crest'],
             ['Material', 'Aluminium 6063-T6, SS 304, EPDM', 'Aluminium 6063-T6, SS 304, EPDM'],
             ['Design wind speed', 'Up to 200 km/h', 'Up to 200 km/h'],
-            ['Typical projects', 'Commercial rooftops, industrial sheds, warehouses', 'Homes, shops, light commercial sheds'],
+            ['Typical projects', 'Commercial rooftops, industrial sheds, warehouses', 'Light commercial sheds, shops, smaller factory roofs'],
             ['Structure cost', 'Higher per Wp', 'Lowest per Wp in the range'],
           ],
         },
@@ -139,7 +139,7 @@ const BODIES = [
           head: ['Your roof and layout', 'Suggested system'],
           rows: [
             ['Trapezoidal sheet, portrait panels, commercial roof', 'Mono Rail (100 mm, or 70 mm for high wind)'],
-            ['Trapezoidal sheet, landscape panels, residential or small commercial', 'Mini Rail (100 mm or 70 mm)'],
+            ['Trapezoidal sheet, landscape panels, light commercial or smaller industrial roof', 'Mini Rail (100 mm or 70 mm)'],
             ['Compact bays or short spans', 'Short Rail (part of the Mini Rail range)'],
             ['Industrial shed or asbestos cement roof, high wind load', 'Long Rail (Light, Pro or Ultra)'],
             ['Standing seam (clip-lock) roof', 'Standing Seam clamps — no drilling'],
@@ -238,13 +238,12 @@ const BODIES = [
   },
   {
     slug: 'the-future-of-solar-is-bright',
-    intro: 'India has set out to build 500 GW of non-fossil power capacity by 2030, and solar is carrying most of that growth. Alongside large solar parks, rooftops on factories, warehouses, schools and homes are becoming small power plants — and every one of them stands on a mounting structure.',
+    intro: 'India has set out to build 500 GW of non-fossil power capacity by 2030, and solar is carrying most of that growth. Alongside large solar parks, rooftops on factories, warehouses, cold stores and commercial buildings are becoming small power plants — and every one of them stands on a mounting structure.',
     sections: [
       {
         h2: 'Why rooftop solar is growing',
         list: [
           'Commercial and industrial users cut daytime electricity bills by generating on their own roofs.',
-          'Homes are supported by the PM Surya Ghar rooftop solar programme — check pmsuryaghar.gov.in for current eligibility and subsidy.',
           'Module prices have fallen sharply over the past decade, shortening payback periods.',
           'Unused roof area becomes productive without buying land.',
         ],

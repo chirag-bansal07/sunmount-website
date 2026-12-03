@@ -35,7 +35,7 @@ const PRODUCTS = [
     name: 'Mini Rail System',
     tag: 'LANDSCAPE',
     badge: null,
-    summary: 'Low-profile compact rail for landscape-orientation panels on trapezoidal roofs. Most cost-effective solution for residential & commercial projects.',
+    summary: 'Low-profile compact rail for landscape-orientation panels on trapezoidal roofs. Most cost-effective solution for commercial & industrial projects.',
     specs: [
       'Height: 68 mm | Length: 100 mm',
       'Aluminium 6063 T6 | SS 304 | EPDM',

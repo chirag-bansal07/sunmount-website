@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import PatentBadge from './PatentBadge'
 
 const MONO = "'JetBrains Mono', 'JetBrains Mono Fallback', monospace"
 const reduceMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -95,6 +96,7 @@ export default function ProductGallery({ images, label, focusVariant }) {
               <figure>
                 <img src={im.src} srcSet={im.srcSet} sizes="(max-width: 900px) 86vw, 680px"
                   alt={im.alt} width={im.width} height={im.height} loading="lazy" decoding="async" draggable="false" />
+                {im.patented && <PatentBadge solid className="pg-patent" />}
                 <figcaption>{im.caption}</figcaption>
               </figure>
             </li>
@@ -134,6 +136,7 @@ export default function ProductGallery({ images, label, focusVariant }) {
         .pg-slide figure{margin:0;position:relative;border:1px solid var(--border-subtle);overflow:hidden;background:#0D1222}
         .pg-slide[data-active] figure{border-color:rgba(224,85,64,.35);box-shadow:0 24px 60px -30px rgba(224,85,64,.45)}
         .pg-slide img{display:block;width:100%;height:auto;aspect-ratio:4/3;user-select:none}
+        .pg-patent{position:absolute;top:1rem;left:1rem;font-size:.64rem}
         .pg-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1.1rem .9rem;font-family:${MONO};font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-primary);
           background:linear-gradient(to top,rgba(10,14,26,.92),rgba(10,14,26,0))}
         .pg-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;display:grid;place-items:center;border-radius:50%;cursor:pointer;

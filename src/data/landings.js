@@ -67,7 +67,7 @@ const BODIES = [
             ['MonoRail 70 mm', '70 mm', 'Portrait', 'Sheet crest (rivet + EPDM tape)', 'High-wind and coastal sites'],
             ['MonoRail 65 mm', '65 mm', 'Portrait', 'Sheet crest (rivet + EPDM tape)', 'Height-restricted roofs'],
             ['MonoRail 100 mm Pro', '100 mm', 'Portrait', 'Sheet crest (rivet + EPDM tape)', 'Heavier modules, wider fixing spacing'],
-            ['MiniRail 100 mm', '100 mm', 'Landscape', 'Sheet crest (rivet + EPDM tape)', 'Residential and light commercial'],
+            ['MiniRail 100 mm', '100 mm', 'Landscape', 'Sheet crest (rivet + EPDM tape)', 'Light commercial and smaller industrial sheds'],
             ['MiniRail 70 mm', '70 mm', 'Landscape', 'Sheet crest (rivet + EPDM tape)', 'Low-profile, cost-sensitive projects'],
             ['Short Rail', 'Short span', 'Portrait', 'Sheet crest (rivet + EPDM tape)', 'Narrow bays, canopies, retrofits'],
             ['Long Rail Light', 'Purlin-mounted', 'Landscape', 'Purlin (self-drilling screws)', 'Warehouses, asbestos roofs'],

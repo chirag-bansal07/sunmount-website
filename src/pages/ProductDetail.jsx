@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Model3D from '../components/Model3D'
 import ProductGallery from '../components/ProductGallery'
+import PatentBadge from '../components/PatentBadge'
+import { isPatented } from '../data/patents'
 import Breadcrumbs from '../components/Breadcrumbs'
 import FaqList from '../components/FaqList'
 import { productFaq } from '../data/faq'
@@ -63,12 +65,16 @@ function ProductView({ product, meta }) {
   const assembly = assemblyIdx !== null ? assemblies[assemblyIdx] : null
   const viewModel = assembly?.model ?? active.model
   const viewLabel = assembly ? `${active.name} · ${assembly.label}` : active.name
+  const viewPatented = isPatented(active) || isPatented(assembly)
   const others = PRODUCT_INDEX.filter(p => p.slug !== product.slug)
   const multi = product.variants.length > 1
   const faq = productFaq(product)
   const guides = POST_INDEX.filter(p => p.related?.includes(product.slug))
   const extras = PRODUCT_EXTRAS[product.slug]
-  const gallery = PRODUCT_IMAGES[product.slug] || []
+  // Slides of a patented part (an end clamp assembly, or a patented variant) carry the badge.
+  const gallery = useMemo(() => (PRODUCT_IMAGES[product.slug] || []).map(im => ({
+    ...im, patented: isPatented(product.variants.find(v => v.id === im.variant)) || im.render.endsWith('--end-clamp'),
+  })), [product])
   const price = systemPrice(product.slug)
   const wa = waLink(`Hi SunMount, please share the price for: ${product.name}.`)
 
@@ -100,8 +106,11 @@ function ProductView({ product, meta }) {
           <div className="pd-canvas">
             <Model3D kind="product" model={viewModel} label={active.name}
               preload={[active.model, ...assemblies.map(a => a.model)]} />
-            <div style={{ position: 'absolute', top: '0.9rem', left: '0.9rem', ...mono, fontSize: '0.62rem', color: 'var(--text-primary)', background: 'rgba(10,14,26,0.75)', border: '1px solid var(--border-subtle)', padding: '0.35rem 0.7rem', pointerEvents: 'none' }}>
-              {viewLabel}
+            <div className="pd-tags">
+              <span style={{ ...mono, fontSize: '0.62rem', color: 'var(--text-primary)', background: 'rgba(10,14,26,0.75)', border: '1px solid var(--border-subtle)', padding: '0.35rem 0.7rem' }}>
+                {viewLabel}
+              </span>
+              {viewPatented && <PatentBadge solid />}
             </div>
           </div>
           {assemblies.length > 0 && (
@@ -110,7 +119,9 @@ function ProductView({ product, meta }) {
                 {product.slug === 'standing-seam' ? 'Seam Clamp' : 'Base Rail'}
               </button>
               {assemblies.map((a, i) => (
-                <button key={a.model} type="button" aria-pressed={assemblyIdx === i} onClick={() => setAssemblyIdx(i)}>{a.label}</button>
+                <button key={a.model} type="button" aria-pressed={assemblyIdx === i} onClick={() => setAssemblyIdx(i)}>
+                  {a.label}{isPatented(a) && <PatentBadge solid={assemblyIdx === i} />}
+                </button>
               ))}
             </div>
           )}
@@ -119,6 +130,7 @@ function ProductView({ product, meta }) {
           <div className="pd-picker" role="group" aria-label="Choose a variant to view">
             {product.variants.map(v => (
               <button key={v.id} type="button" aria-pressed={v.id === activeId} onClick={() => { setActiveId(v.id); setAssemblyIdx(null) }}>
+                {isPatented(v) && <PatentBadge />}
                 <strong>{v.name}</strong>
                 <span>{v.subtitle}</span>
               </button>
@@ -143,7 +155,10 @@ function ProductView({ product, meta }) {
             return (
               <article key={v.id} id={v.id} className="pd-variant">
                 <div>
-                  <div style={{ ...mono, fontSize: '0.66rem', color: 'var(--sun-orange)', marginBottom: '0.5rem' }}>{v.subtitle}</div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.4rem 0.8rem', marginBottom: '0.5rem' }}>
+                    <div style={{ ...mono, fontSize: '0.66rem', color: 'var(--sun-orange)' }}>{v.subtitle}</div>
+                    {isPatented(v) && <PatentBadge />}
+                  </div>
                   <H style={{ fontSize: '1.5rem', marginBottom: '0.8rem' }}>{v.name}</H>
                   <p style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.8rem' }}>{v.tagline}</p>
                   <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '1.2rem' }}>{v.desc}</p>
@@ -264,7 +279,7 @@ function ProductView({ product, meta }) {
         .pd-vprice{color:var(--text-secondary);margin-bottom:1rem} .pd-vprice strong{color:var(--sun-orange)}
         .pd-stage{display:grid;gap:.75rem;min-width:0}
         .pd-views{display:flex;gap:.5rem;flex-wrap:wrap}
-        .pd-views button{padding:.42rem .85rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback', monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+        .pd-views button{display:inline-flex;align-items:center;gap:.55rem;padding:.42rem .85rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback', monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
           background:var(--bg-elevated);color:var(--text-muted);border:1px solid var(--border-subtle);transition:background .25s,color .25s,border-color .25s}
         .pd-views button:hover{color:var(--text-primary);border-color:var(--border-accent)}
         .pd-views button[aria-pressed="true"]{background:var(--gradient-sun);color:var(--bg-deep);border-color:transparent}
@@ -275,7 +290,9 @@ function ProductView({ product, meta }) {
         .pd-canvas{position:relative;height:380px;border:1px solid var(--border-subtle);background:radial-gradient(ellipse at 50% 70%,rgba(224,85,64,.07) 0%,transparent 70%)}
         .pd-picker{display:grid;gap:.6rem;align-content:start}
         .pd-picker button{display:grid;gap:.25rem;text-align:left;padding:.9rem 1rem;background:var(--bg-elevated);border:1px solid var(--border-subtle);color:var(--text-primary);cursor:pointer;font:inherit}
-        .pd-picker button span{font-family:'JetBrains Mono', 'JetBrains Mono Fallback', monospace;font-size:.66rem;letter-spacing:.08em;color:var(--text-muted)}
+        .pd-picker .patent-badge{justify-self:start;margin-bottom:.15rem}
+        .pd-tags{position:absolute;top:.9rem;left:.9rem;right:.9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;pointer-events:none}
+        .pd-picker button > span:not(.patent-badge){font-family:'JetBrains Mono', 'JetBrains Mono Fallback', monospace;font-size:.66rem;letter-spacing:.08em;color:var(--text-muted)}
         .pd-picker button[aria-pressed="true"]{border-color:var(--sun-orange);background:rgba(224,85,64,.08)}
         .pd-variant{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2.5rem;padding-top:2.5rem;border-top:1px solid var(--border-subtle)}
         .pd-list{display:grid;gap:.45rem;padding-left:1.1rem;color:var(--text-secondary)}
@@ -291,6 +308,7 @@ function ProductView({ product, meta }) {
         .pd-others a:hover{border-color:var(--border-accent)}
         .pd-others strong{color:var(--text-primary)} .pd-others span{color:var(--text-muted);font-size:.86rem;line-height:1.6}
         @media(max-width:900px){.pd-viewer,.pd-variant{grid-template-columns:1fr}.pd-canvas{height:300px}}
+        @media(max-width:600px){.pd-views button{flex:1 1 auto;justify-content:center}}
       `}</style>
     </main>
   )

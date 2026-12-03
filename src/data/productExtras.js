@@ -37,7 +37,7 @@ export const PRODUCT_EXTRAS = {
       {
         h2: 'Mini rail solar mounting structure: where it fits',
         p: [
-          'A mini rail solar structure is a compact aluminium rail, 68 mm in profile height, that fixes to the crest of a trapezoidal metal sheet and carries panels in landscape orientation. It uses the least aluminium per kilowatt of any SunMount rail, which makes the mini rail solar mounting structure the most economical choice for homes, shops and light commercial tin sheds.',
+          'A mini rail solar structure is a compact aluminium rail, 68 mm in profile height, that fixes to the crest of a trapezoidal metal sheet and carries panels in landscape orientation. It uses the least aluminium per kilowatt of any SunMount rail, which makes the mini rail solar mounting structure the most economical choice for commercial and light industrial tin sheds.',
           'The range also includes the Short Rail, a short rail solar structure cut to suit narrow bays, canopies, carports and retrofits where a full-length rail will not fit. It keeps the same slot, so every SunMount clamp fits it.',
         ],
       },

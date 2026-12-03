@@ -10,7 +10,7 @@ export const ACCESSORY_PARTS = [
     specs: [['Material', 'Aluminium 6063-T6'], ['Module frame thickness', '30 mm · 35 mm · 40 mm'], ['Fastener', 'SS 304 Allen bolt with rail nut'], ['Finish', 'Anodized / Non-anodized'], ['Fits', 'Mono Rail, Mini Rail, Long Rail, Standing Seam clamps']],
   },
   {
-    id: 'end-clamp', name: 'Solar Panel End Clamp', image: '/accessories/end-clamp.webp',
+    id: 'end-clamp', name: 'Solar Panel End Clamp', patented: true, image: '/accessories/end-clamp.webp',
     desc: 'Secures the last panel of every row at the rail end. A patented SunMount design that fits 30, 35 and 40 mm module frames.',
     specs: [['Material', 'Aluminium 6063-T6'], ['Module frame thickness', '30 mm · 35 mm · 40 mm'], ['Fastener', 'SS 304 Allen bolt with rail nut'], ['Finish', 'Anodized / Non-anodized'], ['Fits', 'Mono Rail, Mini Rail, Long Rail, Standing Seam clamps']],
   },
