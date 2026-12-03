@@ -11,8 +11,9 @@ const BADGES = [
 const NAV_LINKS = [
   { to: '/',         label: 'Home'          },
   { to: '/products', label: 'Products'      },
+  { to: '/about',    label: 'About'         },
   { to: '/#why',     label: 'Why Sunmount'  },
-  { to: '/#team',    label: 'Team'          },
+  { to: '/blog',     label: 'Blog'          },
   { to: '/contact',  label: 'Contact Us'    },
   { to: '/careers',  label: 'Careers'       },
 ]
@@ -97,7 +98,10 @@ const Navbar = () => {
             }}
           >
             {NAV_LINKS.map(link => {
-              const active = location.pathname === link.to.split('#')[0] && !link.to.includes('#')
+              const active = !link.to.includes('#') && (
+                location.pathname === link.to ||
+                (link.to !== '/' && location.pathname.startsWith(link.to + '/'))
+              )
               return (
                 <Link
                   key={link.label}

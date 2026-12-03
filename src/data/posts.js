@@ -8,6 +8,55 @@ import { POST_INDEX } from './postIndex.js'
 
 const BODIES = [
   {
+    slug: 'mono-rail-vs-mini-rail-for-tin-sheds',
+    intro: 'Mono Rail and Mini Rail are the two aluminium rails most often used to put solar on a tin-shed roof. Both sit on the crest of the trapezoidal sheet and both are fixed with rivets and EPDM tape, so they are easy to confuse. The difference is the way the panels lie on them, and that decides how many modules fit, how much aluminium each kilowatt needs and what the structure costs.',
+    sections: [
+      {
+        h2: 'The short answer',
+        list: [
+          'Portrait panels, most modules on the roof, commercial or industrial shed: Mono Rail.',
+          'Landscape panels, smaller or irregular roof, lowest structure cost: Mini Rail.',
+          'Narrow bays, canopies and retrofits: Short Rail, the compact member of the Mini Rail range.',
+        ],
+      },
+      {
+        h2: 'Side-by-side comparison',
+        table: {
+          head: ['Factor', 'Mono Rail', 'Mini Rail'],
+          rows: [
+            ['Panel orientation', 'Portrait', 'Landscape'],
+            ['Roof clearance options', '65 mm, 70 mm, 100 mm (and 100 mm Pro)', '70 mm, 100 mm (and Short Rail)'],
+            ['Fixing', 'Rivets and EPDM tape on the sheet crest; structural adhesive optional', 'Rivets and EPDM tape on the sheet crest'],
+            ['Material', 'Aluminium 6063-T6, SS 304, EPDM', 'Aluminium 6063-T6, SS 304, EPDM'],
+            ['Design wind speed', 'Up to 200 km/h', 'Up to 200 km/h'],
+            ['Typical projects', 'Commercial rooftops, industrial sheds, warehouses', 'Homes, shops, light commercial sheds'],
+            ['Structure cost', 'Higher per Wp', 'Lowest per Wp in the range'],
+          ],
+        },
+      },
+      {
+        h2: 'Orientation decides most of it',
+        p: [
+          'In portrait, the long side of the module runs up the slope and the clamps hold the long edges. Rows pack tightly, so a portrait layout usually fits more modules on the same roof. Mono Rail is made for this.',
+          'In landscape, the long side runs along the roof. Rows are shorter in the slope direction, which suits small roofs, roofs with skylights or vents to work around, and layouts where a low visual profile matters. Mini Rail is made for this.',
+        ],
+      },
+      {
+        h2: 'Clearance and wind',
+        p: [
+          'Both rails come in 100 mm and 70 mm roof clearance. 100 mm gives the best airflow under the modules, which keeps them cooler in summer. 70 mm sits lower, which reduces the lever arm on each fixing in high-wind and coastal sites. Mono Rail adds a 65 mm version for the tightest height limits and a 100 mm Pro version for heavier modules.',
+          'Whichever rail you choose, the fixing spacing is set from the design wind speed of the site, with closer fixings at roof edges and corners.',
+        ],
+      },
+      {
+        h2: 'When neither is right',
+        p: [
+          'If the shed is in a high wind zone, the sheet is old, or the roof is asbestos cement, a purlin-mounted Long Rail is the safer choice because the load goes into the purlins, not the sheet. On a standing seam roof, use seam clamps so the roof is never drilled.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'aluminium-vs-gi-solar-mounting-structures',
     intro: 'Most rooftop solar structures in India are built from either aluminium extrusions or galvanised iron (GI) steel sections. Both can carry panels safely for decades when they are designed and installed correctly — but they behave very differently on a roof. This guide compares the two on the points that matter to EPC contractors and building owners.',
     sections: [

@@ -13,7 +13,7 @@ import Home from './pages/Home'
 import './index.css'
 
 // Lazy route components live in src/lazyRoutes.js (with preloadRoute for main.jsx)
-import { Contact, Products, ProductDetail, Careers, NotFound, Blog, BlogPost, Faq } from './lazyRoutes'
+import { Contact, Products, ProductDetail, Careers, NotFound, Blog, BlogPost, Faq, Accessories, About, Landing, LANDING_PATHS } from './lazyRoutes'
 
 const RouteFallback = () => (
   <div style={{ minHeight: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -60,7 +60,10 @@ export function AppShell() {
           <Route path="/faq" element={<Faq />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/products/accessories" element={<Accessories />} />
           <Route path="/products/:slug" element={<ProductDetail />} />
+          <Route path="/about" element={<About />} />
+          {LANDING_PATHS.map(p => <Route key={p} path={p} element={<Landing />} />)}
           <Route path="/careers" element={<Careers />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

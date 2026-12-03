@@ -5,18 +5,42 @@
 // first in the Markdown twin) so search engines and AI assistants can quote it.
 // Bump `updated` whenever a guide's content changes: it drives dateModified,
 // the sitemap lastmod and the "Updated" line on the page.
+// `links` are shown as "Related pages" (internal links to the keyword pages);
+// `image` (optional, 1200 × 630) is the post's own share and BlogPosting image.
 export const POST_INDEX = [
+  {
+    slug: "mono-rail-vs-mini-rail-for-tin-sheds",
+    title: "Mono Rail vs Mini Rail for Tin Sheds: Which to Choose",
+    description: "Mono rail vs mini rail solar structure for tin-shed roofs: panel orientation, clearance, material per kW, wind and price per Wp compared side by side.",
+    summary: "Choose Mono Rail when panels run in portrait and you want the most modules on the roof; choose Mini Rail when panels run in landscape or the budget is tight. Both are aluminium 6063-T6, fix to the sheet crest with rivets and EPDM tape, and are rated to 200 km/h. Mini Rail uses less aluminium per kilowatt, so it costs less per Wp.",
+    date: "2026-11-13",
+    updated: "2026-11-13",
+    minutes: 5,
+    image: "/og/mono-rail.jpg",
+    related: [
+      "mono-rail",
+      "mini-rail"
+    ],
+    links: [
+      { to: "/tin-shed-solar-structure", label: "Solar structure for tin shed and metal roofs" },
+      { to: "/solar-structure-price", label: "Solar structure price per watt in India" }
+    ]
+  },
   {
     slug: "aluminium-vs-gi-solar-mounting-structures",
     title: "Aluminium vs GI Solar Mounting Structures: Which to Choose",
     description: "Aluminium vs galvanised iron (GI) solar mounting structures compared on weight, corrosion, roof load, installation and lifespan for Indian rooftops.",
     summary: "For metal-sheet, standing-seam and asbestos roofs, aluminium (6063 T6) rail systems are usually the better choice: about one third the weight of steel, no rust, and fewer roof penetrations. GI suits RCC roofs with elevated frames and ground-mounted plants, where weight matters less.",
     date: "2026-09-26",
-    updated: "2026-10-21",
+    updated: "2026-11-13",
     minutes: 6,
+    image: "/og/aluminium-solar-structure.jpg",
     related: [
       "mono-rail",
       "long-rail"
+    ],
+    links: [
+      { to: "/aluminium-solar-structure", label: "Aluminium solar structure: alloy, rail sizes and prices" }
     ]
   },
   {
@@ -25,12 +49,17 @@ export const POST_INDEX = [
     description: "Mono Rail, Mini Rail or Long Rail? How to pick a solar mounting structure for trapezoidal metal and tin-shed roofs by orientation, clearance and roof type.",
     summary: "Choose by panel orientation and fixing method: Mono Rail for portrait panels on trapezoidal sheets, Mini Rail for landscape panels, and Long Rail where the structure should fix to the purlins (industrial sheds, asbestos roofs, high wind zones). Take 100 mm clearance for ventilation, or 65–70 mm for high-wind and height-limited sites.",
     date: "2026-09-26",
-    updated: "2026-10-21",
+    updated: "2026-11-13",
     minutes: 5,
+    image: "/og/tin-shed-solar-structure.jpg",
     related: [
       "mono-rail",
       "mini-rail",
       "long-rail"
+    ],
+    links: [
+      { to: "/tin-shed-solar-structure", label: "Solar structure for tin shed and metal roofs: full selector, fixing details and prices" },
+      { to: "/blog/mono-rail-vs-mini-rail-for-tin-sheds", label: "Mono rail vs mini rail for tin sheds" }
     ]
   },
   {
@@ -41,6 +70,7 @@ export const POST_INDEX = [
     date: "2026-09-26",
     updated: "2026-10-21",
     minutes: 4,
+    image: "/og/standing-seam.jpg",
     related: [
       "standing-seam"
     ]

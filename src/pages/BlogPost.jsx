@@ -47,6 +47,15 @@ export default function BlogPost() {
         <p className="post-intro">{post.intro}</p>
         {post.sections.map(s => <Section key={s.h2} s={s} />)}
 
+        {post.links?.length > 0 && (
+          <section className="post-section">
+            <h2>Related pages</h2>
+            <ul className="post-links">
+              {post.links.map(l => <li key={l.to}><Link to={l.to}>{l.label}</Link></li>)}
+            </ul>
+          </section>
+        )}
+
         {products.length > 0 && (
           <aside className="post-products" aria-label="Related products">
             <h2>Related SunMount systems</h2>
@@ -78,6 +87,7 @@ export default function BlogPost() {
         .post-section h2{font-size:clamp(1.3rem,3vw,1.7rem);margin-bottom:.9rem}
         .post-section p{color:var(--text-secondary);line-height:1.85;margin-bottom:1rem;font-size:1.02rem}
         .post-section ul{display:grid;gap:.55rem;padding-left:1.2rem;color:var(--text-secondary);line-height:1.75}
+        .post-links a{color:var(--sun-orange);text-decoration:underline;text-underline-offset:3px}
         .post-table{overflow-x:auto;margin-top:.5rem}
         .post-table table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:520px}
         .post-table th,.post-table td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--border-subtle);vertical-align:top}

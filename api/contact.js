@@ -76,8 +76,9 @@ We've attached our complete product catalogue to this email for your reference.
 Warm regards,
 Sales Team
 Sunmount Solutions Private Limited
-Surya Koti, Bajekan-Sirsa Main Road, Sirsa, Haryana 125055
-Phone: +91 7837 999 222 / +91 8531 999 222
+Bajekan Road, Near Prudence School, Surya koti, Sirsa, Haryana 125055
+Mon–Sat 9:00 am – 6:00 pm, Sunday closed
+Phone: +91 85319 99222 / +91 78379 99222 (WhatsApp)
 Email: ${SALES_EMAIL}
 Web: ${SITE}`
 }
@@ -110,8 +111,8 @@ function autoReplyHtml({ name }) {
           </td></tr>
           <tr><td style="padding:16px 4px 0;border-top:1px solid #e5e7eb;color:#6b7280;font-size:13px;line-height:1.7;">
             <p style="margin:0;color:#111827;font-weight:700;">Sunmount Solutions Private Limited</p>
-            <p style="margin:2px 0 0;">Surya Koti, Bajekan-Sirsa Main Road, Sirsa, Haryana 125055</p>
-            <p style="margin:2px 0 0;">+91 7837 999 222 &nbsp;|&nbsp; +91 8531 999 222</p>
+            <p style="margin:2px 0 0;">Bajekan Road, Near Prudence School, Surya koti, Sirsa, Haryana 125055</p>
+            <p style="margin:2px 0 0;">+91 85319 99222 &nbsp;|&nbsp; +91 78379 99222 (WhatsApp)</p>
             <p style="margin:2px 0 0;"><a href="mailto:${SALES_EMAIL}" style="color:#c2410c;text-decoration:none;">${SALES_EMAIL}</a> &nbsp;|&nbsp; <a href="${SITE}" style="color:#c2410c;text-decoration:none;">www.sunmount.in</a></p>
           </td></tr>
         </table>

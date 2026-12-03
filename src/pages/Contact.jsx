@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRightIcon } from '../components/icons'
 import { m } from 'framer-motion'
 import useSeo from '../hooks/useSeo'
+import { BUSINESS, waLink } from '../data/business'
 
 const FIELDS = [
   { name: 'name',    label: 'Full Name',              type: 'text',  placeholder: 'Your Name',        required: true,  autoComplete: 'name' },
@@ -173,20 +174,29 @@ const Contact = () => {
           <m.div variants={fadeUp} initial="hidden" animate="show" transition={{ delay:0.28 }}
             style={{ display:'flex', flexDirection:'column', gap:'1.5rem' }}>
             {[
-              { label:'HEADQUARTERS', lines:['Sunmount Solutions Private Limited','Surya Koti, Bajekan-Sirsa Main Road','Sirsa, Haryana 125055'] },
-              { label:'PHONE',        lines:[{ text:'+91 7837 999 222', href:'tel:+917837999222' }, { text:'+91 8531 999 222', href:'tel:+918531999222' }] },
-              { label:'EMAIL',        lines:[{ text:'sales@sunmount.in', href:'mailto:sales@sunmount.in' }] },
+              { label:'FACTORY & OFFICE', lines:[BUSINESS.legalName, `${BUSINESS.street},`, `${BUSINESS.locality}, ${BUSINESS.region} ${BUSINESS.postalCode}`] },
+              { label:'OPENING HOURS', lines:['Monday – Saturday: 9:00 am – 6:00 pm','Sunday: closed'] },
+              { label:'PHONE',        lines:BUSINESS.phones.map(p => ({ text: p.display, href: `tel:${p.tel}`, note: p.whatsapp ? ' (WhatsApp)' : '' })) },
+              { label:'EMAIL',        lines:[{ text: BUSINESS.email, href: `mailto:${BUSINESS.email}` }] },
               { label:'SUPPLY COVERAGE', lines:['Pan India','International — All Over World'] },
             ].map((item, i) => (
               <div key={i} style={{ padding:'1.8rem', background:'var(--bg-elevated)', border:'1px solid var(--border-subtle)', borderLeft:'2px solid var(--sun-orange)' }}>
                 <div style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.65rem', letterSpacing:'0.2em', color:'var(--sun-orange)', marginBottom:'0.6rem' }}>// {item.label}</div>
                 {item.lines.map((line, j) => (
                   <div key={j} style={{ fontSize:'0.95rem', color:'var(--text-primary)', lineHeight:1.6 }}>
-                    {line.href ? <a href={line.href} style={{ color:'var(--text-primary)', textDecoration:'underline', textDecorationColor:'var(--border-accent)', textUnderlineOffset:3 }}>{line.text}</a> : line}
+                    {line.href ? <a href={line.href} style={{ color:'var(--text-primary)', textDecoration:'underline', textDecorationColor:'var(--border-accent)', textUnderlineOffset:3 }}>{line.text}</a> : line}{line.note}
                   </div>
                 ))}
               </div>
             ))}
+            <div style={{ display:'flex', gap:'0.75rem', flexWrap:'wrap' }}>
+              <a href={waLink('Hi SunMount, I would like a quote for solar mounting structures.')} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize:'0.8rem' }}>
+                Chat on WhatsApp <ArrowRightIcon />
+              </a>
+              <a href={BUSINESS.reviewUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary" style={{ fontSize:'0.8rem' }}>
+                Review us on Google
+              </a>
+            </div>
             <div style={{ padding:'1.8rem', background:'var(--bg-elevated)', border:'1px solid var(--border-subtle)' }}>
               <div style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.65rem', letterSpacing:'0.2em', color:'var(--aluminum-mid)', marginBottom:'1rem' }}>// CERTIFICATIONS</div>
               <div style={{ display:'flex', gap:'0.75rem', flexWrap:'wrap' }}>
@@ -198,6 +208,25 @@ const Contact = () => {
           </m.div>
         </div>
       </div>
+
+      {/* Factory map — lazy iframe with a fixed aspect ratio, so it never shifts the layout */}
+      <section className="container" style={{ padding:'0 2rem 5rem' }} aria-labelledby="map-heading">
+        <h2 id="map-heading" style={{ fontSize:'clamp(1.4rem, 3vw, 2rem)', marginBottom:'0.6rem' }}>Find the SunMount factory</h2>
+        <p style={{ color:'var(--text-secondary)', lineHeight:1.75, marginBottom:'1.2rem', maxWidth:760 }}>
+          {BUSINESS.addressLine}. Plus code {BUSINESS.plusCode}. Open {BUSINESS.hoursText}.{' '}
+          <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" style={{ color:'var(--sun-orange)', textDecoration:'underline', textUnderlineOffset:3 }}>Open in Google Maps</a>
+        </p>
+        <div style={{ position:'relative', aspectRatio:'16 / 7', minHeight:280, border:'1px solid var(--border-subtle)', background:'var(--bg-elevated)' }}>
+          <iframe
+            title="Map of the SunMount factory on Bajekan Road, Sirsa, Haryana"
+            src={BUSINESS.mapEmbedUrl}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            style={{ position:'absolute', inset:0, width:'100%', height:'100%', border:0 }}
+          />
+        </div>
+      </section>
 
       <style>{`@media(max-width:900px){.contact-grid{grid-template-columns:1fr!important;gap:3rem!important}}`}</style>
     </main>

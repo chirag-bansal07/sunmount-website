@@ -270,7 +270,7 @@ const Careers = () => {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {[
                   { label: 'EMAIL YOUR RESUME', value: 'info@sunmount.in' },
-                  { label: 'ADDRESS', value: 'Sunmount Solutions Private Limited\nSurya Koti, Bajekan-Sirsa Main Road\nSirsa, Haryana 125055' },
+                  { label: 'ADDRESS', value: 'Sunmount Solutions Private Limited\nBajekan Road, Near Prudence School, Surya koti\nSirsa, Haryana 125055' },
                   { label: 'PHONE', value: '+91 8708 605 564' },
                 ].map((item, i) => (
                   <div key={i} style={{
