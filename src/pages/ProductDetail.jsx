@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Model3D from '../components/Model3D'
+import ProductGallery from '../components/ProductGallery'
 import Breadcrumbs from '../components/Breadcrumbs'
 import FaqList from '../components/FaqList'
 import { productFaq } from '../data/faq'
@@ -56,7 +57,12 @@ function CompareTable({ product }) {
 
 function ProductView({ product, meta }) {
   const [activeId, setActiveId] = useState(product.variants[0].id)
+  const [assemblyIdx, setAssemblyIdx] = useState(null) // null = the bare rail / clamp
   const active = product.variants.find(v => v.id === activeId) ?? product.variants[0]
+  const assemblies = active.assemblyModels ?? []
+  const assembly = assemblyIdx !== null ? assemblies[assemblyIdx] : null
+  const viewModel = assembly?.model ?? active.model
+  const viewLabel = assembly ? `${active.name} · ${assembly.label}` : active.name
   const others = PRODUCT_INDEX.filter(p => p.slug !== product.slug)
   const multi = product.variants.length > 1
   const faq = productFaq(product)
@@ -90,16 +96,29 @@ function ProductView({ product, meta }) {
 
       {/* ── 3D viewer + variant picker ── */}
       <section className="container pd-viewer" aria-label={`${product.name} 3D model`}>
-        <div className="pd-canvas">
-          <Model3D kind="product" model={active.model} label={active.name} />
-          <div style={{ position: 'absolute', top: '0.9rem', left: '0.9rem', ...mono, fontSize: '0.62rem', color: 'var(--text-primary)', background: 'rgba(10,14,26,0.75)', border: '1px solid var(--border-subtle)', padding: '0.35rem 0.7rem', pointerEvents: 'none' }}>
-            {active.name}
+        <div className="pd-stage">
+          <div className="pd-canvas">
+            <Model3D kind="product" model={viewModel} label={active.name}
+              preload={[active.model, ...assemblies.map(a => a.model)]} />
+            <div style={{ position: 'absolute', top: '0.9rem', left: '0.9rem', ...mono, fontSize: '0.62rem', color: 'var(--text-primary)', background: 'rgba(10,14,26,0.75)', border: '1px solid var(--border-subtle)', padding: '0.35rem 0.7rem', pointerEvents: 'none' }}>
+              {viewLabel}
+            </div>
           </div>
+          {assemblies.length > 0 && (
+            <div className="pd-views" role="group" aria-label="Choose what the 3D model shows">
+              <button type="button" aria-pressed={assemblyIdx === null} onClick={() => setAssemblyIdx(null)}>
+                {product.slug === 'standing-seam' ? 'Seam Clamp' : 'Base Rail'}
+              </button>
+              {assemblies.map((a, i) => (
+                <button key={a.model} type="button" aria-pressed={assemblyIdx === i} onClick={() => setAssemblyIdx(i)}>{a.label}</button>
+              ))}
+            </div>
+          )}
         </div>
         {multi && (
           <div className="pd-picker" role="group" aria-label="Choose a variant to view">
             {product.variants.map(v => (
-              <button key={v.id} type="button" aria-pressed={v.id === activeId} onClick={() => setActiveId(v.id)}>
+              <button key={v.id} type="button" aria-pressed={v.id === activeId} onClick={() => { setActiveId(v.id); setAssemblyIdx(null) }}>
                 <strong>{v.name}</strong>
                 <span>{v.subtitle}</span>
               </button>
@@ -108,18 +127,10 @@ function ProductView({ product, meta }) {
         )}
       </section>
 
-      {/* ── Image gallery (static, crawlable; the 3D viewer above is canvas-only) ── */}
+      {/* ── Image slider (real <img> tags in the HTML; the 3D viewer above is canvas-only) ── */}
       {gallery.length > 0 && (
-        <section className="container" style={{ paddingTop: '1.5rem' }} aria-label={`${product.name} images`}>
-          <ul className="pd-gallery">
-            {gallery.map(g => (
-              <li key={g.src}>
-                <a href={g.src} target="_blank" rel="noopener noreferrer">
-                  <img src={g.src} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" />
-                </a>
-              </li>
-            ))}
-          </ul>
+        <section className="container" aria-label={`${product.name} images`}>
+          <ProductGallery images={gallery} label={`${product.name} images`} focusVariant={activeId} />
         </section>
       )}
 
@@ -251,8 +262,12 @@ function ProductView({ product, meta }) {
         .pd-price strong{color:var(--sun-orange);font-size:1.5rem;font-weight:900;margin-right:.5rem}
         .pd-price a{color:var(--text-secondary);text-decoration:underline;text-underline-offset:3px}
         .pd-vprice{color:var(--text-secondary);margin-bottom:1rem} .pd-vprice strong{color:var(--sun-orange)}
-        .pd-gallery{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
-        .pd-gallery img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border-subtle)}
+        .pd-stage{display:grid;gap:.75rem;min-width:0}
+        .pd-views{display:flex;gap:.5rem;flex-wrap:wrap}
+        .pd-views button{padding:.42rem .85rem;font-family:'JetBrains Mono', 'JetBrains Mono Fallback', monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+          background:var(--bg-elevated);color:var(--text-muted);border:1px solid var(--border-subtle);transition:background .25s,color .25s,border-color .25s}
+        .pd-views button:hover{color:var(--text-primary);border-color:var(--border-accent)}
+        .pd-views button[aria-pressed="true"]{background:var(--gradient-sun);color:var(--bg-deep);border-color:transparent}
         .pd-extra p{color:var(--text-secondary);line-height:1.85;margin-bottom:1rem}
         .pd-guides{list-style:none;padding:0;display:grid;gap:.6rem}
         .pd-guides a{display:inline-flex;align-items:center;gap:.5rem;color:var(--text-secondary)} .pd-guides a:hover{color:var(--sun-orange)}

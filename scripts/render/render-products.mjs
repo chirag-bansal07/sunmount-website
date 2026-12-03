@@ -1,4 +1,4 @@
-// Renders a 2400×1800 JPG product photo of every variant + clamp assembly in
+// Renders a 2400×1800 transparent PNG of every variant + clamp assembly in
 // src/data/products.js, using the site's own 3D scene (materials, lights, HDRI).
 //
 //   1. npm run dev -- --port 5179          (serves scripts/render/render.html)
@@ -34,7 +34,7 @@ for (const j of todo) {
     await page.goto(url, { waitUntil: 'load' })
     await page.waitForFunction('window.__ready === true', { timeout: 60000 })
     await new Promise(r => setTimeout(r, 150))
-    await page.screenshot({ path: `${OUT}/${j.file}.jpg`, type: 'jpeg', quality: 92 })
+    await page.screenshot({ path: `${OUT}/${j.file}.png`, type: 'png', omitBackground: true })
     console.log('ok ', j.file)
   } catch (e) { failed.push(j.file); console.log('FAIL', j.file, e.message.split('\n')[0]) }
 }
