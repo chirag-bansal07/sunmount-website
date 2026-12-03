@@ -110,7 +110,10 @@ const faqJsonLd = items => ({
 function productJsonLd(product, meta) {
   const price = PRICES[product.slug]
   if (!price) return null
-  const images = (PRODUCT_IMAGES[product.slug] || []).map(i => SITE_URL + i.src)
+  const gallery = PRODUCT_IMAGES[product.slug] || []
+  const images = gallery.map(i => SITE_URL + i.src)
+  // Each variant lists its own images (assemblies + profile); the group lists them all.
+  const variantImages = v => gallery.filter(i => i.variant === v.id).map(i => SITE_URL + i.src)
   const url = `${SITE_URL}/products/${product.slug}`
   const specValue = (v, label) => v.specs.find(s => s.label.toLowerCase().includes(label))?.value
   const props = v => v.specs.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value }))
@@ -120,7 +123,7 @@ function productJsonLd(product, meta) {
     sku: v.id,
     description: v.desc,
     url: `${url}#${v.id}`,
-    image: images.length ? images : SITE_URL + DEFAULT_OG_IMAGE,
+    image: variantImages(v).length ? variantImages(v) : images.length ? images : SITE_URL + DEFAULT_OG_IMAGE,
     brand: { '@type': 'Brand', name: 'SunMount' },
     additionalProperty: props(v),
     offers: unitOffer(price.variants[v.id].price, `${url}#${v.id}`),

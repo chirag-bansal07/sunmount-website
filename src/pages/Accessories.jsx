@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
+import PatentBadge from '../components/PatentBadge'
 import { ArrowRightIcon, DownloadIcon } from '../components/icons'
 import { ACCESSORY_PARTS } from '../data/accessories'
 import { waLink } from '../data/business'
@@ -43,7 +44,10 @@ export default function Accessories() {
                 ? <img src={p.image} alt={`${p.name} for solar mounting structure`} width={200} height={200} loading="lazy" decoding="async" />
                 : <div className="acc-noimg" aria-hidden="true">SM</div>}
               <div>
-                <h2>{p.name}</h2>
+                <div className="acc-title">
+                  <h2>{p.name}</h2>
+                  {p.patented && <PatentBadge />}
+                </div>
                 <p>{p.desc}</p>
                 <table>
                   <caption className="sr-only">{p.name} specifications</caption>
@@ -84,7 +88,8 @@ export default function Accessories() {
         .acc-part{display:grid;grid-template-columns:120px minmax(0,1fr);gap:1.4rem;padding:1.5rem;border:1px solid var(--border-subtle);background:var(--bg-elevated);scroll-margin-top:100px}
         .acc-part img,.acc-noimg{width:120px;height:120px;object-fit:contain}
         .acc-noimg{display:flex;align-items:center;justify-content:center;border:1px dashed var(--border-subtle);color:var(--text-muted);font-family:'JetBrains Mono', 'JetBrains Mono Fallback', monospace;font-size:.8rem;letter-spacing:.2em}
-        .acc-part h2{font-size:1.2rem;margin-bottom:.5rem}
+        .acc-title{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-bottom:.5rem}
+        .acc-part h2{font-size:1.2rem;margin:0}
         .acc-part p{color:var(--text-secondary);line-height:1.7;font-size:.94rem;margin-bottom:.9rem}
         .acc-part table{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:1rem}
         .acc-part th,.acc-part td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--border-subtle);vertical-align:top}

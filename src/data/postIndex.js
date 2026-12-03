@@ -14,7 +14,7 @@ export const POST_INDEX = [
     description: "Mono rail vs mini rail solar structure for tin-shed roofs: panel orientation, clearance, material per kW, wind and price per Wp compared side by side.",
     summary: "Choose Mono Rail when panels run in portrait and you want the most modules on the roof; choose Mini Rail when panels run in landscape or the budget is tight. Both are aluminium 6063-T6, fix to the sheet crest with rivets and EPDM tape, and are rated to 200 km/h. Mini Rail uses less aluminium per kilowatt, so it costs less per Wp.",
     date: "2026-11-13",
-    updated: "2026-11-13",
+    updated: "2026-12-03",
     minutes: 5,
     image: "/og/mono-rail.jpg",
     related: [
@@ -49,7 +49,7 @@ export const POST_INDEX = [
     description: "Mono Rail, Mini Rail or Long Rail? How to pick a solar mounting structure for trapezoidal metal and tin-shed roofs by orientation, clearance and roof type.",
     summary: "Choose by panel orientation and fixing method: Mono Rail for portrait panels on trapezoidal sheets, Mini Rail for landscape panels, and Long Rail where the structure should fix to the purlins (industrial sheds, asbestos roofs, high wind zones). Take 100 mm clearance for ventilation, or 65–70 mm for high-wind and height-limited sites.",
     date: "2026-09-26",
-    updated: "2026-11-13",
+    updated: "2026-12-03",
     minutes: 5,
     image: "/og/tin-shed-solar-structure.jpg",
     related: [
@@ -92,10 +92,10 @@ export const POST_INDEX = [
   {
     slug: "the-future-of-solar-is-bright",
     title: "The Future of Solar Is Bright: Rooftop Solar in India",
-    description: "Why rooftop solar is growing fast in India, what it means for factories, homes and EPC installers, and why the mounting structure decides a system's lifespan.",
-    summary: "India is targeting 500 GW of non-fossil power capacity by 2030, and rooftop solar on factories, warehouses and homes is a large share of that growth. Panels carry 25-year warranties, so the mounting structure's material, corrosion protection, wind rating and roof penetrations decide whether the system lasts as long.",
+    description: "Why rooftop solar is growing fast in India, what it means for factories, warehouses and EPC installers, and why the mounting structure decides a system's lifespan.",
+    summary: "India is targeting 500 GW of non-fossil power capacity by 2030, and rooftop solar on factories, warehouses and commercial buildings is a large share of that growth. Panels carry 25-year warranties, so the mounting structure's material, corrosion protection, wind rating and roof penetrations decide whether the system lasts as long.",
     date: "2026-09-26",
-    updated: "2026-10-21",
+    updated: "2026-12-03",
     minutes: 4,
     related: [
       "mono-rail",

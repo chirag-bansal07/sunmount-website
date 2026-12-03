@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Model3D from '../components/Model3D'
+import PatentBadge from '../components/PatentBadge'
+import { isPatented } from '../data/patents'
 import { PRODUCTS, ACCESSORIES } from '../data/products'
 import { PRODUCT_INDEX } from '../data/productIndex'
 import { ArrowRightIcon, DownloadIcon } from '../components/icons'
@@ -72,6 +74,8 @@ function VariantSlider({ variants, selectedId, onSelect }) {
               }}>
                 {v.subtitle}
               </div>
+
+              {isPatented(v) && <div style={{ marginTop: '0.6rem' }}><PatentBadge /></div>}
 
               {/* Active indicator dot */}
               {active && (
@@ -273,8 +277,8 @@ export default function Products() {
                       }}>
                         <Model3D kind="product" model={displayModel} zoom={zoom} preload={preloadModels} label={activeVariant.name} />
                         {/* Model label badge */}
+                        <div style={{ position:'absolute', top:'1rem', left:'1rem', right:'1rem', display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.5rem', pointerEvents:'none' }}>
                         <div style={{
-                          position:'absolute', top:'1rem', left:'1rem',
                           background:'rgba(10,14,26,0.75)', backdropFilter:'blur(8px)',
                           border:'1px solid var(--border-subtle)',
                           padding:'0.35rem 0.75rem',
@@ -282,6 +286,8 @@ export default function Products() {
                           color:'var(--text-primary)',
                         }}>
                           {assemblyModel ? assemblyModel.label : activeVariant.name}
+                        </div>
+                        {(isPatented(activeVariant) || isPatented(assemblyModel)) && <PatentBadge solid />}
                         </div>
                         <div style={{
                           position:'absolute', bottom:'0.9rem', left:'1rem',
@@ -349,13 +355,14 @@ export default function Products() {
                         }}>Base Rail</button>
                         {activeVariant.assemblyModels.map((m, i) => (
                           <button key={i} onClick={() => setAssemblyIdx(i)} style={{
+                            display:'inline-flex', alignItems:'center', gap:'0.55rem',
                             padding:'0.4rem 0.9rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.65rem',
                             letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer',
                             background: assemblyIdx === i ? 'var(--gradient-sun)' : 'var(--bg-elevated)',
                             color: assemblyIdx === i ? 'var(--bg-deep)' : 'var(--text-muted)',
                             border:`1px solid ${assemblyIdx === i ? 'transparent' : 'var(--border-subtle)'}`,
                             transition:'all 0.25s',
-                          }}>{m.label}</button>
+                          }}>{m.label}{isPatented(m) && <PatentBadge solid={assemblyIdx === i} />}</button>
                         ))}
                       </div>
                     )}
@@ -500,7 +507,8 @@ export default function Products() {
                     color: active ? 'var(--sun-orange)' : 'var(--text-muted)',
                     fontFamily:"'Montserrat', 'Montserrat Fallback', sans-serif", fontSize:'0.72rem', fontWeight:700,
                     whiteSpace:'nowrap', cursor:'pointer', transition:'all 0.25s',
-                  }}>{v.name}</button>
+                    display:'inline-flex', alignItems:'center', gap:'0.45rem',
+                  }}>{v.name}{isPatented(v) && <PatentBadge />}</button>
                 )
               })}
             </div>
@@ -513,8 +521,11 @@ export default function Products() {
               {displayModel ? (
               <div style={{ margin:'1.2rem 1rem 0', position:'relative', height:300, border:'1px solid var(--border-subtle)', background:'radial-gradient(ellipse at 50% 70%,rgba(224,85,64,0.07) 0%,transparent 70%)', overflow:'hidden' }}>
                 <Model3D kind="product" model={displayModel} zoom={zoom} preload={preloadModels} label={activeVariant.name} />
-                <div style={{ position:'absolute', top:'0.75rem', left:'0.75rem', background:'rgba(10,14,26,0.8)', backdropFilter:'blur(8px)', border:'1px solid var(--border-subtle)', padding:'0.3rem 0.65rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.6rem', letterSpacing:'0.1em', color:'var(--text-primary)' }}>
-                  {assemblyModel ? assemblyModel.label : activeVariant.name}
+                <div style={{ position:'absolute', top:'0.75rem', left:'0.75rem', right:'0.75rem', display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.45rem', pointerEvents:'none' }}>
+                  <div style={{ background:'rgba(10,14,26,0.8)', backdropFilter:'blur(8px)', border:'1px solid var(--border-subtle)', padding:'0.3rem 0.65rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.6rem', letterSpacing:'0.1em', color:'var(--text-primary)' }}>
+                    {assemblyModel ? assemblyModel.label : activeVariant.name}
+                  </div>
+                  {(isPatented(activeVariant) || isPatented(assemblyModel)) && <PatentBadge solid />}
                 </div>
                 <div style={{ position:'absolute', bottom:'0.7rem', left:'0.75rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.55rem', letterSpacing:'0.14em', color:'var(--text-muted)', pointerEvents:'none', textTransform:'uppercase' }}>↻ Drag to rotate</div>
               </div>
@@ -533,7 +544,7 @@ export default function Products() {
                 <div style={{ display:'flex', gap:'0.45rem', padding:'0.9rem 1rem 0', flexWrap:'wrap' }}>
                   <button onClick={() => setAssemblyIdx(null)} style={{ padding:'0.38rem 0.8rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.62rem', letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', background: assemblyIdx === null ? 'var(--gradient-sun)' : 'var(--bg-elevated)', color: assemblyIdx === null ? 'var(--bg-deep)' : 'var(--text-muted)', border:`1px solid ${assemblyIdx === null ? 'transparent' : 'var(--border-subtle)'}`, transition:'all 0.25s' }}>Base Rail</button>
                   {activeVariant.assemblyModels.map((m, i) => (
-                    <button key={i} onClick={() => setAssemblyIdx(i)} style={{ padding:'0.38rem 0.8rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.62rem', letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', background: assemblyIdx === i ? 'var(--gradient-sun)' : 'var(--bg-elevated)', color: assemblyIdx === i ? 'var(--bg-deep)' : 'var(--text-muted)', border:`1px solid ${assemblyIdx === i ? 'transparent' : 'var(--border-subtle)'}`, transition:'all 0.25s' }}>{m.label}</button>
+                    <button key={i} onClick={() => setAssemblyIdx(i)} style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem', padding:'0.38rem 0.8rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.62rem', letterSpacing:'0.1em', textTransform:'uppercase', cursor:'pointer', background: assemblyIdx === i ? 'var(--gradient-sun)' : 'var(--bg-elevated)', color: assemblyIdx === i ? 'var(--bg-deep)' : 'var(--text-muted)', border:`1px solid ${assemblyIdx === i ? 'transparent' : 'var(--border-subtle)'}`, transition:'all 0.25s' }}>{m.label}{isPatented(m) && <PatentBadge solid={assemblyIdx === i} />}</button>
                   ))}
                 </div>
               )}
@@ -706,6 +717,7 @@ export default function Products() {
                 <h3 style={{ fontSize:'1.05rem', fontWeight:800, letterSpacing:'0.02em', marginBottom:'0.4rem', color:'var(--text-primary)' }}>
                   {acc.name}
                 </h3>
+                {isPatented(acc) && <div style={{ marginBottom:'0.6rem' }}><PatentBadge /></div>}
                 <div style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.65rem', letterSpacing:'0.08em',
                   color:'var(--sun-orange)', marginBottom:'1rem' }}>
                   {acc.material}

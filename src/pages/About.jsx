@@ -53,7 +53,7 @@ export default function About() {
           <h2>What the factory makes</h2>
           <p>
             Every SunMount system is built around extruded aluminium 6063-T6 profiles, SS 304 stainless steel fasteners
-            and EPDM seals. The range covers the sheet roofs found on Indian factories, warehouses and homes:
+            and EPDM seals. The range covers the sheet roofs found on Indian factories, warehouses and commercial buildings:
           </p>
           <ul className="ab-products">
             {PRODUCT_INDEX.map(p => (

@@ -23,7 +23,7 @@ function Systems({ slugs }) {
         return (
           <li key={slug}>
             <Link to={`/products/${slug}`}>
-              {image && <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />}
+              {image && <img src={image.src} srcSet={image.srcSet} sizes="(max-width: 600px) 90vw, 300px" alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />}
               <strong>{p.h1}</strong>
               {price && <span className="ld-price">{price}</span>}
               <span>{p.metaDescription}</span>
@@ -127,7 +127,7 @@ export default function Landing() {
         .ld-systems{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
         .ld-systems a{display:grid;gap:.4rem;height:100%;align-content:start;padding:0 0 1rem;border:1px solid var(--border-subtle);background:var(--bg-elevated);transition:border-color .3s}
         .ld-systems a:hover{border-color:var(--border-accent)}
-        .ld-systems img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff;display:block}
+        .ld-systems img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0D1222;display:block;border-bottom:1px solid var(--border-subtle)}
         .ld-systems strong{color:var(--text-primary);padding:.6rem 1rem 0}
         .ld-systems span{color:var(--text-muted);font-size:.84rem;line-height:1.55;padding:0 1rem}
         .ld-systems .ld-price{color:var(--sun-orange);font-weight:700;font-size:.9rem}
