@@ -39,8 +39,9 @@ export default function SpinCanvas({ model, modelProps, hover }) {
       <Suspense fallback={null}>
         <SpinModel model={model} modelProps={modelProps} hover={hover} />
         <Env />
+        {/* One-shot contact shadow, baked once the GLB has resolved */}
+        <Shadows key={model} />
       </Suspense>
-      <Shadows />
     </Canvas>
   )
 }

@@ -22,7 +22,7 @@ export function Env() {
 }
 
 export function Shadows() {
-  return <ContactShadows position={[0, -0.8, 0]} opacity={0.40} scale={6} blur={2.5} far={3} />
+  return <ContactShadows position={[0, -0.8, 0]} opacity={0.40} scale={6} blur={2.5} far={3} frames={1} />
 }
 
 /** Resolves a model name from src/data/products.js to its RailModels component. */

@@ -8,6 +8,11 @@ import { POST_INDEX } from '../data/postIndex'
 import { ArrowRightIcon, DownloadIcon } from '../components/icons'
 import { productBySlug } from '../data/products'
 import { PRODUCT_INDEX } from '../data/productIndex'
+import PriceTable from '../components/PriceTable'
+import { PRODUCT_EXTRAS } from '../data/productExtras'
+import { PRODUCT_IMAGES } from '../data/productImages'
+import { PRICES, PRICES_UPDATED, systemPrice, variantPrice } from '../data/prices'
+import { BUSINESS, waLink } from '../data/business'
 import useSeo from '../hooks/useSeo'
 import NotFound from './NotFound'
 
@@ -56,6 +61,10 @@ function ProductView({ product, meta }) {
   const multi = product.variants.length > 1
   const faq = productFaq(product)
   const guides = POST_INDEX.filter(p => p.related?.includes(product.slug))
+  const extras = PRODUCT_EXTRAS[product.slug]
+  const gallery = PRODUCT_IMAGES[product.slug] || []
+  const price = systemPrice(product.slug)
+  const wa = waLink(`Hi SunMount, please share the price for: ${product.name}.`)
 
   return (
     <main style={{ paddingTop: 110, background: 'var(--bg-base)' }}>
@@ -67,8 +76,14 @@ function ProductView({ product, meta }) {
         <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: 1.75, maxWidth: 760, marginBottom: '1.8rem' }}>
           {product.systemDesc}
         </p>
+        {price && (
+          <p className="pd-price">
+            <strong>{price}</strong> <span>indicative price · <a href="#price">see price list</a></span>
+          </p>
+        )}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-          <Link to="/contact" className="btn-primary">Request a Quote <ArrowRightIcon /></Link>
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary">Get price on WhatsApp <ArrowRightIcon /></a>
+          <Link to="/contact" className="btn-secondary">Request a Quote</Link>
           <a href="/catalogue.pdf" target="_blank" rel="noopener noreferrer" className="btn-secondary"><DownloadIcon /> Download Catalogue</a>
         </div>
       </section>
@@ -93,6 +108,21 @@ function ProductView({ product, meta }) {
         )}
       </section>
 
+      {/* ── Image gallery (static, crawlable; the 3D viewer above is canvas-only) ── */}
+      {gallery.length > 0 && (
+        <section className="container" style={{ paddingTop: '1.5rem' }} aria-label={`${product.name} images`}>
+          <ul className="pd-gallery">
+            {gallery.map(g => (
+              <li key={g.src}>
+                <a href={g.src} target="_blank" rel="noopener noreferrer">
+                  <img src={g.src} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* ── Every variant, fully described ── */}
       <section className="container" style={{ paddingBlock: '3.5rem 1rem' }}>
         {multi && <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.4rem)', marginBottom: '2rem' }}>{product.name} variants</h2>}
@@ -106,6 +136,9 @@ function ProductView({ product, meta }) {
                   <H style={{ fontSize: '1.5rem', marginBottom: '0.8rem' }}>{v.name}</H>
                   <p style={{ color: 'var(--text-primary)', fontWeight: 600, marginBottom: '0.8rem' }}>{v.tagline}</p>
                   <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8, marginBottom: '1.2rem' }}>{v.desc}</p>
+                  {variantPrice(product.slug, v.id) && (
+                    <p className="pd-vprice">Indicative price: <strong>{variantPrice(product.slug, v.id)}</strong></p>
+                  )}
                   <ul className="pd-list">
                     {v.highlights.map(h => <li key={h}>{h}</li>)}
                   </ul>
@@ -129,6 +162,34 @@ function ProductView({ product, meta }) {
         </section>
       )}
 
+      {/* ── Price list (same figures as the Product structured data) ── */}
+      <section id="price" className="container" style={{ paddingBlock: '2rem', maxWidth: 1000, scrollMarginTop: 100 }}>
+        <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1.2rem' }}>{product.name} price</h2>
+        {PRICES[product.slug]
+          ? <PriceTable slug={product.slug} updated={PRICES_UPDATED} />
+          : <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8 }}>The {product.name} is priced on request, because the rate depends on the layout and quantity.</p>}
+        <p style={{ marginTop: '1rem', color: 'var(--text-secondary)' }}>
+          <a href={wa} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sun-orange)', textDecoration: 'underline', textUnderlineOffset: 3 }}>Get today&apos;s price on WhatsApp</a>
+          {' '}or compare every system on the <Link to="/solar-structure-price" style={{ color: 'var(--sun-orange)', textDecoration: 'underline', textUnderlineOffset: 3 }}>solar structure price</Link> page.
+        </p>
+      </section>
+
+      {extras?.sections?.map(s => (
+        <section key={s.h2} className="container pd-extra" style={{ paddingBlock: '1.5rem', maxWidth: 1000 }}>
+          <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '1rem' }}>{s.h2}</h2>
+          {s.p?.map(t => <p key={t.slice(0, 40)}>{t}</p>)}
+          {s.list && <ul className="pd-list">{s.list.map(t => <li key={t}>{t}</li>)}</ul>}
+          {s.table && (
+            <div className="pd-scroll">
+              <table className="pd-compare">
+                <thead><tr>{s.table.head.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>{s.table.rows.map(r => <tr key={r[0]}>{r.map((c, i) => i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>)}</tr>)}</tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ))}
+
       {/* ── FAQ (answer-ready passages for search and AI assistants) ── */}
       {faq.length > 0 && (
         <section className="container" style={{ paddingBlock: '2rem', maxWidth: 1000 }}>
@@ -145,6 +206,16 @@ function ProductView({ product, meta }) {
           </ul>
         </section>
       )}
+
+      {/* ── Buying guides (internal links to the keyword pages) ── */}
+      <section className="container" style={{ paddingBlock: '1rem' }}>
+        <h2 style={{ fontSize: 'clamp(1.2rem, 2.6vw, 1.6rem)', marginBottom: '0.8rem' }}>Buying guides</h2>
+        <ul className="pd-guides">
+          <li><Link to="/aluminium-solar-structure">Aluminium solar structure: alloy, sizes and prices <ArrowRightIcon /></Link></li>
+          <li><Link to="/tin-shed-solar-structure">Solar structure for tin shed and metal roofs <ArrowRightIcon /></Link></li>
+          <li><Link to="/products/accessories">Solar mounting accessories: clamps, rail nuts, SS bolts, EPDM <ArrowRightIcon /></Link></li>
+        </ul>
+      </section>
 
       {/* ── Other systems (internal links) ── */}
       <section className="container" style={{ paddingBlock: '3rem' }}>
@@ -167,7 +238,7 @@ function ProductView({ product, meta }) {
           <div>
             <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', marginBottom: '0.5rem' }}>Get a quote for your roof</h2>
             <p style={{ color: 'var(--text-secondary)' }}>
-              Share your roof type and project size. Call <a href="tel:+917837999222" style={{ color: 'var(--sun-orange)', textDecoration: 'underline', textUnderlineOffset: 3 }}>+91 78379 99222</a> or send an enquiry.
+              Share your roof type and project size. Call <a href={`tel:${BUSINESS.phones[0].tel}`} style={{ color: 'var(--sun-orange)', textDecoration: 'underline', textUnderlineOffset: 3 }}>{BUSINESS.phones[0].display}</a> ({BUSINESS.hoursText}) or send an enquiry.
             </p>
           </div>
           <Link to="/contact" className="btn-primary">Send an Enquiry <ArrowRightIcon /></Link>
@@ -176,6 +247,13 @@ function ProductView({ product, meta }) {
 
       <style>{`
         .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        .pd-price{margin-bottom:1.4rem;color:var(--text-muted);font-size:.92rem}
+        .pd-price strong{color:var(--sun-orange);font-size:1.5rem;font-weight:900;margin-right:.5rem}
+        .pd-price a{color:var(--text-secondary);text-decoration:underline;text-underline-offset:3px}
+        .pd-vprice{color:var(--text-secondary);margin-bottom:1rem} .pd-vprice strong{color:var(--sun-orange)}
+        .pd-gallery{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+        .pd-gallery img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--border-subtle)}
+        .pd-extra p{color:var(--text-secondary);line-height:1.85;margin-bottom:1rem}
         .pd-guides{list-style:none;padding:0;display:grid;gap:.6rem}
         .pd-guides a{display:inline-flex;align-items:center;gap:.5rem;color:var(--text-secondary)} .pd-guides a:hover{color:var(--sun-orange)}
         .pd-viewer{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:1rem;align-items:stretch}

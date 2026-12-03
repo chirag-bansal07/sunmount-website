@@ -26,6 +26,12 @@ export const NotFound = lazyRoute(() => import('./pages/NotFound'))
 export const Blog = lazyRoute(() => import('./pages/Blog'))
 export const BlogPost = lazyRoute(() => import('./pages/BlogPost'))
 export const Faq = lazyRoute(() => import('./pages/Faq'))
+export const Accessories = lazyRoute(() => import('./pages/Accessories'))
+export const About = lazyRoute(() => import('./pages/About'))
+export const Landing = lazyRoute(() => import('./pages/Landing'))
+
+// Keyword landing pages — keep in sync with src/data/landingIndex.js
+export const LANDING_PATHS = ['/aluminium-solar-structure', '/tin-shed-solar-structure', '/solar-structure-price', '/solar-mounting-structure']
 
 /** Loads the code for the route that renders `pathname` (resolves even on failure). */
 export function preloadRoute(pathname) {
@@ -37,6 +43,9 @@ export function preloadRoute(pathname) {
   else if (p === '/faq') route = Faq
   else if (p === '/contact') route = Contact
   else if (p === '/products') route = Products
+  else if (p === '/products/accessories') route = Accessories
+  else if (p === '/about') route = About
+  else if (LANDING_PATHS.includes(p)) route = Landing
   else if (p.startsWith('/products/')) route = ProductDetail
   else if (p === '/careers') route = Careers
   return route ? route.preload().catch(() => {}) : Promise.resolve()

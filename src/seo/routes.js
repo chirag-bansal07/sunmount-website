@@ -6,6 +6,9 @@ import { PRODUCT_INDEX as PRODUCTS } from '../data/productIndex.js'
 import { POST_INDEX } from '../data/postIndex.js'
 import { FAQ } from '../data/faq.js'
 import { OPENINGS } from '../data/jobs.js'
+import { BUSINESS, PROFILES } from '../data/business.js'
+import { LANDING_INDEX } from '../data/landingIndex.js'
+import { OG_IMAGES } from '../data/productImages.js'
 
 export const SITE_URL = 'https://www.sunmount.in'
 export const SITE_NAME = 'Sunmount Solutions'
@@ -23,27 +26,34 @@ const crumbs = (...items) => ({
 })
 
 // The Sirsa factory as a physical business — complements the site-wide
-// Organization in index.html (same entity, linked by @id).
+// Organization in index.html (same entity, linked by @id). Every value comes
+// from src/data/business.js, which mirrors the verified Google profile.
 const LOCAL_BUSINESS = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   '@id': SITE_URL + '/#factory',
-  name: 'Sunmount Solutions Private Limited',
-  description: 'Manufacturer of aluminium and steel solar PV mounting structures.',
+  name: BUSINESS.legalName,
   url: SITE_URL + '/',
-  image: SITE_URL + '/og-default.jpg',
-  logo: SITE_URL + '/logo.png',
-  telephone: '+91-7837-999-222',
-  email: 'sales@sunmount.in',
+  image: SITE_URL + '/images/sunmount-factory-sirsa.webp',
+  telephone: BUSINESS.phones.map(p => p.schema),
+  email: BUSINESS.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Surya Koti, Bajekan-Sirsa Main Road',
-    addressLocality: 'Sirsa',
-    addressRegion: 'Haryana',
-    postalCode: '125055',
-    addressCountry: 'IN',
+    streetAddress: BUSINESS.street,
+    addressLocality: BUSINESS.locality,
+    addressRegion: BUSINESS.region,
+    postalCode: BUSINESS.postalCode,
+    addressCountry: BUSINESS.country,
   },
-  areaServed: 'IN',
+  geo: { '@type': 'GeoCoordinates', latitude: BUSINESS.lat, longitude: BUSINESS.lng },
+  hasMap: BUSINESS.mapsUrl,
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: BUSINESS.opens,
+    closes: BUSINESS.closes,
+  }],
+  sameAs: PROFILES.filter(p => p.label !== 'EnfSolar').map(p => p.href),
   parentOrganization: { '@id': SITE_URL + '/#organization' },
 }
 
@@ -59,6 +69,7 @@ const postRoutes = POST_INDEX.map(p => ({
   changefreq: 'yearly',
   priority: '0.6',
   lastmod: p.updated || p.date,
+  ogImage: p.image,
   jsonLd: [
     crumbs({ name: 'Guides', path: '/blog' }, { name: p.title, path: `/blog/${p.slug}` }),
     {
@@ -68,7 +79,7 @@ const postRoutes = POST_INDEX.map(p => ({
       description: p.description,
       datePublished: p.date,
       dateModified: p.updated || p.date,
-      image: SITE_URL + DEFAULT_OG_IMAGE,
+      image: SITE_URL + (p.image || DEFAULT_OG_IMAGE),
       mainEntityOfPage: `${SITE_URL}/blog/${p.slug}`,
       author: { '@type': 'Organization', name: 'SunMount engineering team', url: SITE_URL + '/' },
       publisher: ORG_REF,
@@ -93,26 +104,54 @@ const jobPostings = OPENINGS.map(j => ({
 
 const productRoutes = PRODUCTS.map(p => ({
   path: `/products/${p.slug}`,
-  title: `${p.h1} | SunMount`,
+  title: p.title || `${p.h1} | SunMount`,
   description: p.metaDescription,
   changefreq: 'monthly',
   priority: '0.8',
+  ogImage: OG_IMAGES[`/products/${p.slug}`],
   jsonLd: [crumbs({ name: 'Products', path: '/products' }, { name: p.name, path: `/products/${p.slug}` })],
+}))
+
+// Keyword landing pages (bodies in src/data/landings.js). FAQPage and offer
+// markup for these is added at build time by scripts/prerender.mjs.
+const landingRoutes = LANDING_INDEX.map(l => ({
+  path: l.path,
+  title: l.title,
+  description: l.description,
+  changefreq: 'monthly',
+  priority: '0.9',
+  lastmod: l.updated,
+  ogImage: OG_IMAGES[l.path],
+  jsonLd: [
+    crumbs({ name: l.linkText, path: l.path }),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: l.h1,
+      description: l.description,
+      dateModified: l.updated,
+      image: SITE_URL + (OG_IMAGES[l.path] || DEFAULT_OG_IMAGE),
+      mainEntityOfPage: SITE_URL + l.path,
+      author: { '@type': 'Organization', name: 'SunMount engineering team', url: SITE_URL + '/about' },
+      publisher: ORG_REF,
+      inLanguage: 'en-IN',
+    },
+  ],
 }))
 
 export const ROUTES = [
   {
     path: '/',
-    title: "SunMount® | Solar Mounting Structures | India's Premium Manufacturer",
-    description: 'Indian solar PV mounting structure manufacturer. ISO 9001 & TÜV SÜD certified Mono, Mini & Long Rail, Standing Seam and FRP Walkway, rated to 200 km/h.',
+    title: 'SunMount® | Aluminium Solar Mounting Structure Manufacturer',
+    description: 'Aluminium solar mounting structure manufacturer in Sirsa, Haryana. ISO 9001 & TÜV SÜD certified Mono, Mini & Long Rail and Standing Seam, rated to 200 km/h.',
     changefreq: 'monthly',
     priority: '1.0',
     jsonLd: [LOCAL_BUSINESS],
   },
   {
     path: '/products',
-    title: 'Solar Mounting Systems – Mono, Mini & Long Rail | SunMount',
-    description: 'All SunMount solar mounting systems: Mono, Mini & Long Rail, Standing Seam clamps, Inclined and FRP Walkway. ISO 9001 & TÜV SÜD certified, 200 km/h rated.',
+    title: 'Aluminium Solar Mounting Structures – Mono, Mini & Long Rail | SunMount',
+    description: 'Aluminium solar mounting structures in 6063-T6: Mono, Mini, Short & Long Rail, Standing Seam clamps, Inclined and FRP Walkway. ISO 9001 & TÜV SÜD certified.',
     changefreq: 'monthly',
     priority: '0.9',
     jsonLd: [
@@ -120,7 +159,7 @@ export const ROUTES = [
       {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
-        name: 'SunMount solar mounting systems',
+        name: 'SunMount aluminium solar mounting structures',
         itemListElement: PRODUCTS.map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,
@@ -131,6 +170,34 @@ export const ROUTES = [
     ],
   },
   ...productRoutes,
+  {
+    path: '/products/accessories',
+    title: 'Solar Mounting Accessories – Clamps, Rail Nuts, SS Bolts, EPDM | SunMount',
+    description: 'Solar mounting accessories: solar panel mid clamps and end clamps (30/35/40 mm), L-clamp, rail nut M8, T-bolt, SS 304 A2-70 bolts, SDS screws, EPDM pads, rivets.',
+    changefreq: 'monthly',
+    priority: '0.8',
+    jsonLd: [crumbs({ name: 'Products', path: '/products' }, { name: 'Accessories', path: '/products/accessories' })],
+  },
+  ...landingRoutes,
+  {
+    path: '/about',
+    title: 'Solar Mounting Structure Manufacturer in Sirsa, Haryana | About SunMount',
+    description: 'Sunmount Solutions Private Limited: solar mounting structure manufacturer in Sirsa, Haryana. ISO 9001 & TÜV SÜD certified aluminium structures, supplied across India.',
+    changefreq: 'monthly',
+    priority: '0.8',
+    jsonLd: [
+      crumbs({ name: 'About', path: '/about' }),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: 'About Sunmount Solutions Private Limited',
+        url: SITE_URL + '/about',
+        about: ORG_REF,
+        mainEntity: { '@id': SITE_URL + '/#factory' },
+      },
+      LOCAL_BUSINESS,
+    ],
+  },
   {
     path: '/blog',
     title: 'Solar Mounting Structure Guides | SunMount',
@@ -173,7 +240,7 @@ export const ROUTES = [
   {
     path: '/contact',
     title: 'Contact SunMount | Request a Solar Mounting Quote',
-    description: 'Request a quote for solar mounting structures. Share your project size, roof type and layout — the SunMount team replies within 24 hours.',
+    description: 'Request a solar mounting structure quote. Factory on Bajekan Road, Sirsa, Haryana, open Mon–Sat 9 am–6 pm. Call +91 85319 99222 or WhatsApp +91 78379 99222.',
     changefreq: 'yearly',
     priority: '0.7',
     jsonLd: [

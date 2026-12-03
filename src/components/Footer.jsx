@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 import { PRODUCT_INDEX } from '../data/productIndex'
+import { LANDING_INDEX } from '../data/landingIndex'
+import { BUSINESS, PROFILES as SOCIAL } from '../data/business'
 
-// Official profiles — keep in sync with "sameAs" in index.html's Organization JSON-LD
-const SOCIAL = [
-  { label: 'LinkedIn',  href: 'https://in.linkedin.com/company/sunmountsolutions' },
-  { label: 'IndiaMART', href: 'https://www.indiamart.com/sunmountsolutions/' },
-  { label: 'Facebook',  href: 'https://www.facebook.com/sunmountsolutions/' },
-  { label: 'Instagram', href: 'https://www.instagram.com/sunmountsolutions/' },
-  { label: 'EnfSolar',  href: 'https://www.enfsolar.com/sunmount' },
-]
+// Google Maps pin, shown on the profile link to the verified Google listing
+const PinIcon = () => (
+  <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" fill="currentColor" style={{ marginRight: 5, verticalAlign: '-1px' }}>
+    <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.800 7-13a7 7 0 0 0-7-7zm0 9.500A2.500 2.500 0 1 1 12 6.500a2.500 2.500 0 0 1 0 5z" />
+  </svg>
+)
 
 const Footer = () => (
   <footer style={{ background:'var(--bg-deep)', borderTop:'1px solid var(--border-subtle)', padding:'5rem 0 2rem' }}>
@@ -27,7 +27,7 @@ const Footer = () => (
           <ul aria-label="SunMount on other sites" style={{ display:'flex', flexWrap:'wrap', gap:'0.5rem', listStyle:'none', padding:0, margin:'0 0 1.2rem' }}>
             {SOCIAL.map(s => (
               <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer me" className="footer-social">{s.label}</a>
+                <a href={s.href} target="_blank" rel="noopener noreferrer me" className="footer-social">{s.label === 'Google Maps' && <PinIcon />}{s.label}</a>
               </li>
             ))}
           </ul>
@@ -53,7 +53,7 @@ const Footer = () => (
         {/* Navigation */}
         <div>
           <h2 style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.72rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--aluminum-mid)', marginBottom:'1.2rem' }}>Navigation</h2>
-          {[{ to:'/', label:'Home' },{ to:'/products', label:'Products' },{ to:'/#why', label:'Why Sunmount' },{ to:'/#team', label:'Team' },{ to:'/blog', label:'Guides' },{ to:'/faq', label:'FAQ' },{ to:'/contact', label:'Contact Us' },{ to:'/careers', label:'Careers' }].map(l => (
+          {[{ to:'/', label:'Home' },{ to:'/products', label:'Products' },{ to:'/about', label:'About the Factory' },{ to:'/#why', label:'Why Sunmount' },{ to:'/#team', label:'Team' },{ to:'/blog', label:'Guides' },{ to:'/faq', label:'FAQ' },{ to:'/contact', label:'Contact Us' },{ to:'/careers', label:'Careers' }].map(l => (
             <div key={l.label} style={{ marginBottom:'0.7rem' }}>
               <Link to={l.to} style={{ fontSize:'0.88rem', color:'var(--text-muted)', transition:'color 0.2s' }}
                 onMouseEnter={e => e.target.style.color='var(--sun-orange)'}
@@ -67,7 +67,8 @@ const Footer = () => (
           <h2 style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.72rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--aluminum-mid)', marginBottom:'1.2rem' }}>Products</h2>
           {[
             ...PRODUCT_INDEX.map(p => ({ label: p.name, to: `/products/${p.slug}` })),
-            { label:'Accessories & Hardware',to:'/products'          },
+            { label:'Accessories & Hardware', to:'/products/accessories' },
+            ...LANDING_INDEX.map(l => ({ label: l.linkText, to: l.path })),
           ].map(p => (
             <div key={p.label} style={{ marginBottom:'0.7rem' }}>
               <Link to={p.to} style={{ fontSize:'0.88rem', color:'var(--text-muted)', transition:'color 0.2s' }}
@@ -81,16 +82,21 @@ const Footer = () => (
         <div>
           <h2 style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.72rem', letterSpacing:'0.2em', textTransform:'uppercase', color:'var(--aluminum-mid)', marginBottom:'1.2rem' }}>Contact</h2>
           <div style={{ fontSize:'0.88rem', color:'var(--text-muted)', lineHeight:1.9 }}>
-            <div>Sunmount Solutions Private Limited</div>
-            <div>Surya Koti, Bajekan-Sirsa Main Road</div>
-            <div>Sirsa, Haryana 125055</div>
+            <address style={{ fontStyle:'normal' }}>
+              <div>{BUSINESS.legalName}</div>
+              <div>{BUSINESS.street},</div>
+              <div>{BUSINESS.locality}, {BUSINESS.region} {BUSINESS.postalCode}</div>
+            </address>
+            <div style={{ marginTop:'0.6rem' }}>{BUSINESS.hoursText}</div>
+            {BUSINESS.phones.map((p, i) => (
+              <div key={p.tel} style={i === 0 ? { marginTop:'0.6rem' } : undefined}>
+                <a href={`tel:${p.tel}`} style={{ color:'var(--sun-orange)' }}>{p.display}</a>{p.whatsapp && ' (WhatsApp)'}
+              </div>
+            ))}
+            <div><a href={`mailto:${BUSINESS.email}`} style={{ color:'var(--sun-orange)' }}>{BUSINESS.email}</a></div>
             <div style={{ marginTop:'0.6rem' }}>
-              <a href="tel:+917837999222" style={{ color:'var(--sun-orange)' }}>+91 7837 999 222</a>
+              <a href={BUSINESS.mapsUrl} target="_blank" rel="noopener noreferrer" style={{ color:'var(--sun-orange)' }}><PinIcon />View on Google Maps</a>
             </div>
-            <div>
-              <a href="tel:+918531999222" style={{ color:'var(--sun-orange)' }}>+91 8531 999 222</a>
-            </div>
-            <div><a href="mailto:sales@sunmount.in" style={{ color:'var(--sun-orange)' }}>sales@sunmount.in</a></div>
           </div>
         </div>
       </div>

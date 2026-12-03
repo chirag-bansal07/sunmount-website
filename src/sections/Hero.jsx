@@ -67,9 +67,15 @@ const Hero = () => (
           ISO 9001 · TÜV SÜD Certified · MSME Registered
         </m.div>
 
+        {/* H1 carries the search phrase; the big styled line below stays the visual headline */}
+        <h1 className="hero-h1">Aluminium Solar Mounting Structures – made in Sirsa, India</h1>
+
         {/* Headline */}
-        <m.h1
+        <m.div
+          className="hero-headline"
           style={{
+            fontFamily:"'Montserrat', 'Montserrat Fallback', sans-serif",
+            color:'var(--text-primary)',
             fontSize:'clamp(2.8rem, 5.5vw, 5rem)',
             fontWeight:900, lineHeight:1.05,
             marginBottom:'1.6rem',
@@ -81,7 +87,7 @@ const Hero = () => (
           Solar Mounting<br />
           <span className="gradient-text">Structures</span><br />
           Redefined.
-        </m.h1>
+        </m.div>
 
         {/* Sub-copy */}
         <m.p
@@ -150,6 +156,7 @@ const Hero = () => (
     </m.div>
 
     <style>{`
+      .hero-h1{font-size:clamp(1rem,1.5vw,1.2rem);font-weight:700;line-height:1.4;letter-spacing:.01em;color:rgba(244,246,251,.92);margin-bottom:.9rem}
       @media(max-width:768px){
         .stats-grid{ grid-template-columns:repeat(2,1fr)!important; }
         .hero-container{ align-items:flex-start!important; }
@@ -157,7 +164,8 @@ const Hero = () => (
           padding-top:6rem!important;
           padding-bottom:6rem!important;
         }
-        .hero-content-wrap h1{ font-size:clamp(2rem,9vw,3rem)!important; margin-bottom:1rem!important; }
+        .hero-content-wrap .hero-headline{ font-size:clamp(2rem,9vw,3rem)!important; margin-bottom:1rem!important; }
+        .hero-h1{ font-size:.95rem!important; margin-bottom:.7rem!important; }
         .hero-content-wrap p{ font-size:0.93rem!important; margin-bottom:1.5rem!important; }
       }
       /* iPhone SE and other very small phones */
@@ -166,7 +174,7 @@ const Hero = () => (
           padding-top:5rem!important;
           padding-bottom:5.5rem!important;
         }
-        .hero-content-wrap h1{ font-size:1.9rem!important; margin-bottom:0.7rem!important; line-height:1.1!important; }
+        .hero-content-wrap .hero-headline{ font-size:1.9rem!important; margin-bottom:0.7rem!important; line-height:1.1!important; }
         .hero-content-wrap p{ font-size:0.85rem!important; margin-bottom:1rem!important; display:-webkit-box!important; -webkit-line-clamp:2!important; -webkit-box-orient:vertical!important; overflow:hidden!important; }
         .hero-content-wrap .section-label{ margin-bottom:0.8rem!important; font-size:0.65rem!important; }
         .stats-grid{ padding:0.8rem 0!important; }

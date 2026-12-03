@@ -128,6 +128,7 @@ export default function Products() {
   // during the render cycle before state resets propagate
   const assemblyModel   = (assemblyIdx !== null && activeVariant?.assemblyModels?.[assemblyIdx]) || null
   const displayModel     = assemblyModel?.model ?? activeVariant?.model
+  const preloadModels    = product?.variants.map(v => v.model) ?? []
 
   return (
     <main style={{ paddingTop: 80, minHeight: '100vh', background: 'var(--bg-base)' }}>
@@ -144,7 +145,7 @@ export default function Products() {
             transition={{ duration:0.7, ease:[0.16,1,0.3,1] }}>
             <div className="section-label">COMPLETE PRODUCT RANGE</div>
             <h1 className="prod-h1" style={{ fontSize:'clamp(1.8rem,3vw,2.8rem)', maxWidth:540, lineHeight:1.15 }}>
-              Solar Mounting <span className="gradient-text">Systems Catalogue</span>
+              Aluminium Solar <span className="gradient-text">Mounting Structures</span>
             </h1>
             <p className="prod-subp" style={{ color:'var(--text-secondary)', marginTop:'0.75rem', maxWidth:580, fontSize:'0.92rem', lineHeight:1.7 }}>
               Six aluminium mounting systems — ISO 9001 &amp; TÜV SÜD certified, rated up to 200 km/h.
@@ -220,8 +221,9 @@ export default function Products() {
           </m.div>
 
           {/* ── Detail Panel ── */}
+          <div className="prod-detail-wrap">
           <AnimatePresence mode="wait" initial={false}>
-            <m.div key={selected} className="prod-detail-wrap"
+            <m.div key={selected}
               initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-10 }}
               transition={{ duration:0.4, ease:[0.16,1,0.3,1] }}>
 
@@ -255,13 +257,12 @@ export default function Products() {
                 />
               )}
 
-              {/* ── 3D Canvas ── */}
-              {activeVariant && (
-                <AnimatePresence mode="wait" initial={false}>
-                  <m.div key={activeVariant.id}
-                    initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
-                    transition={{ duration:0.3 }}>
+            </m.div>
+          </AnimatePresence>
 
+              {/* ── 3D Canvas — outside the keyed fades so the WebGL context survives variant/system switches ── */}
+              {activeVariant && (
+                <>
                     <div style={{ display:'flex', gap:'0.75rem', marginBottom:'2rem', alignItems:'stretch' }}>
                       {/* ── 3D Viewport or No-Model Placeholder ── */}
                       {displayModel ? (
@@ -270,7 +271,7 @@ export default function Products() {
                         background:'radial-gradient(ellipse at 50% 70%,rgba(224,85,64,0.07) 0%,transparent 70%)',
                         border:'1px solid var(--border-subtle)', cursor:'grab',
                       }}>
-                        <Model3D kind="product" model={displayModel} zoom={zoom} label={activeVariant.name} />
+                        <Model3D kind="product" model={displayModel} zoom={zoom} preload={preloadModels} label={activeVariant.name} />
                         {/* Model label badge */}
                         <div style={{
                           position:'absolute', top:'1rem', left:'1rem',
@@ -329,6 +330,11 @@ export default function Products() {
                         <span style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.75rem', color:'var(--text-muted)', lineHeight:1, userSelect:'none' }}>−</span>
                       </div>}
                     </div>
+
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.div key={activeVariant.id}
+                    initial={{ opacity:0 }} animate={{ opacity:1 }} exit={{ opacity:0 }}
+                    transition={{ duration:0.3 }}>
 
                     {/* ── Model view switcher (only if variant has assembly models) ── */}
                     {activeVariant.assemblyModels?.length > 0 && (
@@ -438,9 +444,9 @@ export default function Products() {
                     </div>
                   </m.div>
                 </AnimatePresence>
+                </>
               )}
-            </m.div>
-          </AnimatePresence>
+          </div>
         </div>
       </div>
 
@@ -501,13 +507,12 @@ export default function Products() {
           </div>
         )}
 
-        {/* 3D Canvas — full width with margins */}
+        {/* 3D Canvas — full width with margins; outside the keyed fade so the WebGL context survives variant switches */}
         {activeVariant && (
-          <AnimatePresence mode="wait" initial={false}>
-            <m.div key={activeVariant.id} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:0.3}}>
+          <>
               {displayModel ? (
               <div style={{ margin:'1.2rem 1rem 0', position:'relative', height:300, border:'1px solid var(--border-subtle)', background:'radial-gradient(ellipse at 50% 70%,rgba(224,85,64,0.07) 0%,transparent 70%)', overflow:'hidden' }}>
-                <Model3D kind="product" model={displayModel} zoom={zoom} label={activeVariant.name} />
+                <Model3D kind="product" model={displayModel} zoom={zoom} preload={preloadModels} label={activeVariant.name} />
                 <div style={{ position:'absolute', top:'0.75rem', left:'0.75rem', background:'rgba(10,14,26,0.8)', backdropFilter:'blur(8px)', border:'1px solid var(--border-subtle)', padding:'0.3rem 0.65rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.6rem', letterSpacing:'0.1em', color:'var(--text-primary)' }}>
                   {assemblyModel ? assemblyModel.label : activeVariant.name}
                 </div>
@@ -521,6 +526,8 @@ export default function Products() {
               </div>
               )}
 
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div key={activeVariant.id} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:0.3}}>
               {/* Mobile model switcher */}
               {activeVariant.assemblyModels?.length > 0 && (
                 <div style={{ display:'flex', gap:'0.45rem', padding:'0.9rem 1rem 0', flexWrap:'wrap' }}>
@@ -570,6 +577,7 @@ export default function Products() {
               </div>
             </m.div>
           </AnimatePresence>
+          </>
         )}
       </div>{/* end mobile-products-layout */}
 
@@ -615,6 +623,40 @@ export default function Products() {
         ::-webkit-scrollbar { display:none; }
       `}</style>
 
+      {/* ── INTRO: aluminium vs GI, rail types (search-facing copy) ── */}
+      <section className="container prod-intro" style={{ padding:'3.5rem 2rem 1rem', maxWidth:980 }}>
+        <h2 style={{ fontSize:'clamp(1.5rem,3vw,2.1rem)', marginBottom:'1rem' }}>Aluminium 6063-T6 solar mounting structures</h2>
+        <p>
+          SunMount aluminium solar mounting structures are extruded from aluminium 6063-T6 and fixed with SS 304 stainless
+          steel fasteners and EPDM seals. Aluminium weighs about one third as much as galvanised iron (GI), so a rail system
+          adds very little load to a tin-shed, standing seam or asbestos roof that was never designed to carry a steel frame.
+          It also protects itself: the natural oxide layer does not rust, even at cut ends and drilled holes, whereas GI
+          depends on a zinc coating that wears away and needs touching up wherever it is cut or scratched. Rails are light
+          enough to carry and cut on site, clamps slide to any module width, and most systems need only rivets with EPDM
+          tape or the roof&apos;s existing screw holes. GI still suits RCC roofs with elevated frames and ground-mounted
+          plants, where weight matters less. Read the full comparison in{' '}
+          <Link to="/blog/aluminium-vs-gi-solar-mounting-structures">aluminium vs GI solar mounting structures</Link>, or see{' '}
+          <Link to="/aluminium-solar-structure">aluminium solar structure</Link> for rail sizes and{' '}
+          <Link to="/solar-structure-price">solar structure price</Link> per watt.
+        </p>
+        <h2 style={{ fontSize:'clamp(1.3rem,2.6vw,1.7rem)', margin:'2rem 0 0.8rem' }}>Solar rail structure: mono, mini, short and long rail</h2>
+        <p>
+          Every SunMount solar rail structure uses the same slot, clamps and fasteners; the rails differ in how they sit on
+          the roof. <Link to="/products/mono-rail">Mono Rail</Link> carries portrait panels on the sheet crest.{' '}
+          <Link to="/products/mini-rail">Mini Rail</Link> is the low-profile, landscape option, and its Short Rail version is a
+          short rail solar structure for narrow bays, canopies and retrofits. <Link to="/products/long-rail">Long Rail</Link>{' '}
+          spans the purlins for industrial sheds and high wind zones. For roofs that must not be drilled, use{' '}
+          <Link to="/products/standing-seam">Standing Seam clamps</Link>; complete any system with{' '}
+          <Link to="/products/accessories">mid clamps, end clamps and SS 304 hardware</Link>. Not sure which fits? See the{' '}
+          <Link to="/tin-shed-solar-structure">solar structure for tin shed</Link> selector or the{' '}
+          <Link to="/solar-mounting-structure">solar mounting structure guide</Link>.
+        </p>
+        <style>{`
+          .prod-intro p{color:var(--text-secondary);line-height:1.85;font-size:1rem}
+          .prod-intro a{color:var(--sun-orange);text-decoration:underline;text-underline-offset:3px}
+        `}</style>
+      </section>
+
       {/* ── ACCESSORIES SECTION ── */}
       <section className="acc-section" style={{ background:'var(--bg-deep)', borderTop:'1px solid var(--border-subtle)', padding:'4rem 0 5rem' }}>
         <div className="container">
@@ -628,7 +670,8 @@ export default function Products() {
               Complete the System with <span className="gradient-text">Certified Hardware</span>
             </h2>
             <p style={{ color:'var(--text-secondary)', fontSize:'0.95rem', lineHeight:1.7 }}>
-              High-grade Aluminium 6063 T6 and SS 304 stainless steel accessories — designed to pair with every SunMount rail system.
+              High-grade Aluminium 6063 T6 and SS 304 stainless steel accessories — designed to pair with every SunMount rail system.{' '}
+              <Link to="/products/accessories" style={{ color:'var(--sun-orange)', textDecoration:'underline', textUnderlineOffset:3 }}>See specifications for every accessory</Link>.
             </p>
           </m.div>
 

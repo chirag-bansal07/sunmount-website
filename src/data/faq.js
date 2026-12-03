@@ -2,6 +2,9 @@
 // site (product specs, certifications, contact details) in question form, so
 // search engines and AI assistants can quote them directly.
 
+import { BUSINESS } from './business.js'
+import { PRODUCT_EXTRAS } from './productExtras.js'
+
 export const FAQ = [
   {
     group: 'Products',
@@ -19,9 +22,10 @@ export const FAQ = [
     group: 'Company and ordering',
     items: [
       { q: 'Is SunMount certified?', a: 'Yes. SunMount is ISO 9001 certified, TÜV SÜD certified, MSME registered and manufactures in India under Make in India.' },
-      { q: 'Where is SunMount located?', a: 'Sunmount Solutions Private Limited is based at Surya Koti, Bajekan-Sirsa Main Road, Sirsa, Haryana 125055, India.' },
+      { q: 'Where is SunMount located?', a: `Sunmount Solutions Private Limited is at ${BUSINESS.addressLine}, India. The factory is open ${BUSINESS.hoursText}.` },
+      { q: 'What are the SunMount working hours?', a: 'Monday to Saturday, 9:00 am to 6:00 pm. The factory and office are closed on Sunday.' },
       { q: 'Do you supply outside Haryana and outside India?', a: 'Yes. SunMount supplies mounting structures across India and to international projects.' },
-      { q: 'How do I get a quote?', a: 'Send your roof type, system size in kW and site location through the contact form at sunmount.in/contact, on WhatsApp or by phone at +91 78379 99222, or by email to sales@sunmount.in. The team replies within 24 hours.' },
+      { q: 'How do I get a quote?', a: 'Send your roof type, system size in kW and site location through the contact form at sunmount.in/contact, on WhatsApp at +91 78379 99222, by phone at +91 85319 99222, or by email to sales@sunmount.in. The team replies within 24 hours.' },
       { q: 'Where can I see full specifications?', a: 'Each system has its own page under sunmount.in/products with every variant\'s specifications, and the complete product catalogue can be downloaded as a PDF from sunmount.in/catalogue.pdf.' },
     ],
   },
@@ -44,5 +48,6 @@ export function productFaq(product) {
   if (thick) out.push({ q: 'Which module frame thicknesses does it fit?', a: `${thick} module frames, from any PV module brand.` })
   const mat = spec(v0, 'material')
   if (mat) out.push({ q: `What is the ${product.name} made of?`, a: `${mat}.` })
-  return out
+  // Hand-written questions for this product (src/data/productExtras.js) come first.
+  return [...(PRODUCT_EXTRAS[product.slug]?.faq || []), ...out]
 }
