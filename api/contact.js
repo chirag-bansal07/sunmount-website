@@ -121,15 +121,47 @@ function autoReplyHtml({ name }) {
   </div>`
 }
 
+/* ── Abuse protection ───────────────────────────────────────────────────
+   This endpoint sends an email (with the 8 MB catalogue) to any address it is
+   given, so left open it can be used to spam third parties from sales@sunmount.in.
+   Only the site itself may call it, and sends are rate-limited per IP and per
+   recipient. The counters live in memory, so they are best-effort across
+   serverless instances, but they stop casual abuse. */
+const ALLOWED_ORIGINS = new Set(['https://www.sunmount.in', 'https://sunmount.in', 'http://localhost:5173', 'http://localhost:4173'])
+const WINDOW_MS = 60 * 60 * 1000
+const MAX_PER_IP = 8
+const MAX_PER_EMAIL = 2
+const hits = new Map()
+
+function overLimit(key, max) {
+  const now = Date.now()
+  const list = (hits.get(key) || []).filter(t => now - t < WINDOW_MS)
+  if (list.length >= max) { hits.set(key, list); return true }
+  list.push(now)
+  hits.set(key, list)
+  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some(t => now - t < WINDOW_MS)) hits.delete(k)
+  return false
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.status(405).json({ success: false, message: 'Method not allowed' })
     return
   }
 
+  if (!ALLOWED_ORIGINS.has(req.headers.origin || '')) {
+    res.status(403).json({ success: false, message: 'Forbidden' })
+    return
+  }
+  const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '').split(',')[0].trim()
+  if (overLimit('ip:' + ip, MAX_PER_IP)) {
+    res.status(429).json({ success: false, message: 'Too many requests' })
+    return
+  }
+
   const body  = await readBody(req)
-  const name  = (body.name || '').trim()
-  const email = (body.email || '').trim()
+  const name  = String(body.name || '').trim().slice(0, 80)
+  const email = String(body.email || '').trim().slice(0, 254)
 
   const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)
 
@@ -137,6 +169,11 @@ export default async function handler(req, res) {
   // captured client-side by Web3Forms; this endpoint only adds the auto-reply).
   if (!process.env.RESEND_API_KEY || !validEmail) {
     res.status(200).json({ success: true, autoReply: false, reason: !validEmail ? 'invalid-email' : 'not-configured' })
+    return
+  }
+
+  if (overLimit('email:' + email.toLowerCase(), MAX_PER_EMAIL)) {
+    res.status(200).json({ success: true, autoReply: false, reason: 'rate-limited' })
     return
   }
 
