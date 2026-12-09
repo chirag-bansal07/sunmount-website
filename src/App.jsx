@@ -9,6 +9,7 @@ const loadMotionFeatures = () => import('./motionFeatures').then(r => r.default)
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
+import PriceConverter from './components/PriceConverter'
 import Home from './pages/Home'
 import './index.css'
 
@@ -51,6 +52,7 @@ export function AppShell() {
       <ScrollHandler />
       <a href="#main-content" className="skip-link">Skip to content</a>
       <Navbar />
+      <PriceConverter />
       <div id="main-content" tabIndex={-1}>
       <Suspense fallback={<RouteFallback />}>
         <Routes>

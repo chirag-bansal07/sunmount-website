@@ -21,10 +21,11 @@ export const FAQ = [
   {
     group: 'Company and ordering',
     items: [
-      { q: 'Is SunMount certified?', a: 'Yes. SunMount is ISO 9001 certified, TÜV SÜD certified, MSME registered and manufactures in India under Make in India.' },
+      { q: 'Is SunMount certified?', a: 'Yes. SunMount is ISO 9001 certified, MSME registered and manufactures in India under Make in India.' },
       { q: 'Where is SunMount located?', a: `Sunmount Solutions Private Limited is at ${BUSINESS.addressLine}, India. The factory is open ${BUSINESS.hoursText}.` },
       { q: 'What are the SunMount working hours?', a: 'Monday to Saturday, 9:00 am to 6:00 pm. The factory and office are closed on Sunday.' },
-      { q: 'Do you supply outside Haryana and outside India?', a: 'Yes. SunMount supplies mounting structures across India and to international projects.' },
+      { q: 'Do you supply outside Haryana and outside India?', a: 'Yes. SunMount supplies solar projects all over India, and export enquiries are welcome (Bangladesh, Sri Lanka, UAE / Middle East, Thailand).' },
+      { q: 'What is the return policy?', a: 'Manufacturing defects reported within 7 days of delivery are replaced free. Custom-cut material is not returnable. Return freight is paid by the buyer.' },
       { q: 'How do I get a quote?', a: 'Send your roof type, system size in kW and site location through the contact form at sunmount.in/contact, on WhatsApp at +91 78379 99222, by phone at +91 85319 99222, or by email to sales@sunmount.in. The team replies within 24 hours.' },
       { q: 'Where can I see full specifications?', a: 'Each system has its own page under sunmount.in/products with every variant\'s specifications, and the complete product catalogue can be downloaded as a PDF from sunmount.in/catalogue.pdf.' },
     ],

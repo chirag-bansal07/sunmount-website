@@ -3,7 +3,7 @@ import { DownloadIcon, ArrowRightIcon } from '../components/icons'
 import { m } from 'framer-motion'
 
 const STATS = [
-  { value: '50+',  label: 'Global Locations' },
+  { value: '100 MWp', label: 'Monthly Capacity' },
   { value: '10K+', label: 'Installations' },
   { value: '200',  label: 'km/h Wind Rated' },
   { value: '75+',  label: 'Years Team Exp.' },
@@ -64,7 +64,7 @@ const Hero = () => (
           className="section-label" style={{ marginBottom:'1.4rem' }}
           initial={{ y:8 }} animate={{ y:0 }} transition={{ delay:0.2, duration:0.7 }}
         >
-          ISO 9001 · TÜV SÜD Certified · MSME Registered
+          ISO 9001 Certified · MSME Registered
         </m.div>
 
         {/* H1 carries the search phrase; the big styled line below stays the visual headline */}
@@ -98,9 +98,9 @@ const Hero = () => (
           initial={{ y:16 }} animate={{ y:0 }}
           transition={{ delay:0.3, duration:0.8, ease:[0.16,1,0.3,1] }}
         >
-          Sunmount Solutions is an ISO 9001 and TÜV SÜD certified manufacturer of aluminium
+          Sunmount Solutions is an ISO 9001 certified manufacturer of aluminium
           solar PV mounting structures in Sirsa, Haryana, India: rail systems, standing seam clamps
-          and FRP walkways rated for winds up to 200 km/h, supplied across India and worldwide.
+          and FRP walkways rated up to 200 km/h (Inclined System 170 km/h), supplied to solar projects all over India. Export enquiries welcome.
         </m.p>
 
         {/* CTAs */}

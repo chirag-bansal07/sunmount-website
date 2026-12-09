@@ -31,7 +31,7 @@ export const About = lazyRoute(() => import('./pages/About'))
 export const Landing = lazyRoute(() => import('./pages/Landing'))
 
 // Keyword landing pages — keep in sync with src/data/landingIndex.js
-export const LANDING_PATHS = ['/aluminium-solar-structure', '/tin-shed-solar-structure', '/solar-structure-price', '/solar-mounting-structure']
+export const LANDING_PATHS = ['/aluminium-solar-structure', '/tin-shed-solar-structure', '/solar-structure-price', '/solar-mounting-structure', '/export']
 
 /** Loads the code for the route that renders `pathname` (resolves even on failure). */
 export function preloadRoute(pathname) {

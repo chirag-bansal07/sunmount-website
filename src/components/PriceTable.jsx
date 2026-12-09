@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PRICE_ROWS, PRICE_NOTE } from '../data/prices'
 import { formatDate } from '../data/postIndex'
+import { useCountry, countryByCode } from '../lib/currency'
 
 /**
  * Indicative ₹/Wp price list, rendered from src/data/prices.js so every page
@@ -8,6 +9,7 @@ import { formatDate } from '../data/postIndex'
  * `slug` limits the table to one system; `updated` adds the "last updated" line.
  */
 export default function PriceTable({ slug, updated }) {
+  const cur = countryByCode(useCountry()).cur
   const rows = slug ? PRICE_ROWS.filter(r => r[1] === slug) : PRICE_ROWS
   return (
     <div className="price-table">
@@ -31,6 +33,7 @@ export default function PriceTable({ slug, updated }) {
       <p className="price-note">
         {updated && <><strong>Last updated <time dateTime={updated}>{formatDate(updated)}</time>.</strong>{' '}</>}
         {PRICE_NOTE}
+        {cur !== 'INR' && <> Amounts are shown in {cur} per kWp as indicative export prices, ex-warehouse Sirsa, converted from the Indian rate at the current exchange rate.</>}
       </p>
       <style>{`
         .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

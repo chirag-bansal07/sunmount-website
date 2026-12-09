@@ -143,7 +143,7 @@ export const ROUTES = [
   {
     path: '/',
     title: 'SunMount® | Aluminium Solar Mounting Structure Manufacturer',
-    description: 'Aluminium solar mounting structure manufacturer in Sirsa, Haryana. ISO 9001 & TÜV SÜD certified Mono, Mini & Long Rail and Standing Seam, rated to 200 km/h.',
+    description: 'Aluminium solar mounting structure manufacturer in Sirsa, Haryana. ISO 9001 certified Mono, Mini & Long Rail and Standing Seam, rated to 200 km/h.',
     changefreq: 'monthly',
     priority: '1.0',
     jsonLd: [LOCAL_BUSINESS],
@@ -151,7 +151,7 @@ export const ROUTES = [
   {
     path: '/products',
     title: 'Aluminium Solar Mounting Structures – Mono, Mini & Long Rail | SunMount',
-    description: 'Aluminium solar mounting structures in 6063-T6: Mono, Mini, Short & Long Rail, Standing Seam clamps, Inclined and FRP Walkway. ISO 9001 & TÜV SÜD certified.',
+    description: 'Aluminium solar mounting structures in 6063-T6: Mono, Mini, Short & Long Rail, Standing Seam clamps, Inclined and FRP Walkway. ISO 9001 certified.',
     changefreq: 'monthly',
     priority: '0.9',
     jsonLd: [
@@ -182,7 +182,7 @@ export const ROUTES = [
   {
     path: '/about',
     title: 'Solar Mounting Structure Manufacturer in Sirsa, Haryana | About SunMount',
-    description: 'Sunmount Solutions Private Limited: solar mounting structure manufacturer in Sirsa, Haryana. ISO 9001 & TÜV SÜD certified aluminium structures, supplied across India.',
+    description: 'Sunmount Solutions Private Limited: solar mounting structure manufacturer in Sirsa, Haryana. ISO 9001 certified aluminium structures, supplied across India.',
     changefreq: 'monthly',
     priority: '0.8',
     jsonLd: [

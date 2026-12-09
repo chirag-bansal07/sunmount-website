@@ -75,13 +75,6 @@ export const ISOIcon = () => (
   </svg>
 )
 
-export const TUVIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-    <circle cx="12" cy="12" r="11" stroke="currentColor" strokeWidth="1.2" />
-    <text x="12" y="15" textAnchor="middle" fontSize="7" fontWeight="700" fill="currentColor" fontFamily="Montserrat">TÜV</text>
-  </svg>
-)
-
 export const MSMEIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
     <circle cx="12" cy="12" r="11" stroke="currentColor" strokeWidth="1.2" />

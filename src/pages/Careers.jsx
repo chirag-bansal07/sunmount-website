@@ -7,11 +7,11 @@ import { OPENINGS } from '../data/jobs'
 /* ── Perks ────────────────────────────────────────────────────── */
 const PERKS = [
   { icon: '🌞', title: 'Growing Industry', desc: 'Be part of India\'s fastest-growing clean energy sector with real career upside.' },
-  { icon: '🏭', title: 'Certified Manufacturer', desc: 'Work with an ISO 9001 & TÜV SÜD certified brand trusted across 50+ countries.' },
+  { icon: '🏭', title: 'Certified Manufacturer', desc: 'Work with an ISO 9001 certified brand supplying solar projects all over India.' },
   { icon: '📈', title: 'Performance Growth', desc: 'Clear growth path with performance-linked incentives and recognition.' },
   { icon: '🤝', title: 'Collaborative Culture', desc: 'A close-knit, energetic team where your work directly impacts the business.' },
   { icon: '🛠️', title: 'Product Training', desc: 'Full training on our product range so you represent Sunmount with confidence.' },
-  { icon: '🌏', title: 'National Reach', desc: 'Work with clients from across India and exposure to international markets.' },
+  { icon: '🌏', title: 'National Reach', desc: 'Work with clients from across India as export enquiries grow.' },
 ]
 
 // Above the fold: slide only, so the H1 (LCP) paints from the prerendered HTML
@@ -122,7 +122,7 @@ const Careers = () => {
             </h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: 560, marginTop: '1.2rem', lineHeight: 1.7 }}>
               Join a team that's manufacturing world-class solar mounting systems right here in India —
-              and putting them on rooftops across 50+ countries.
+              and putting them on rooftops across the country.
             </p>
           </m.div>
         </div>

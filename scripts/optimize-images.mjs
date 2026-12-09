@@ -13,7 +13,6 @@ const jobs = [
   // Trust badges (above-the-fold in navbar) — keep transparency
   { in: 'badge-makeindia.png', out: 'badge-makeindia.webp', width: 200, quality: 88 },
   { in: 'badge-iso.png',       out: 'badge-iso.webp',       width: 200, quality: 88 },
-  { in: 'badge-tuv.png',       out: 'badge-tuv.webp',       width: 200, quality: 88 },
   { in: 'badge-msme.png',      out: 'badge-msme.webp',      width: 200, quality: 88 },
 ]
 

@@ -21,6 +21,7 @@ export const PRODUCT_INDEX = [
     h1: "Long Rail Solar Structure",
     metaDescription: `Long rail solar structure: purlin-mounted aluminium 6063-T6 rails for industrial and asbestos roofs. Light, Pro & Ultra sizes, from ${perWp(PRICES['long-rail'].from)}, 200 km/h rated.` },
   { id: 'seam', slug: 'standing-seam', name: 'Standing Seam System',
+    title: "Standing Seam Solar Clamp – No-Drill Metal Roof Mounting | SunMount",
     h1: "Standing Seam Solar Mounting Clamps",
     metaDescription: "Standing seam solar clamps that grip the seam with zero roof drilling. 55 mm, 70 mm (Type 1 & 2) and 100 mm Pro variants, rated to 200 km/h wind." },
   { id: 'frp', slug: 'frp-walkway', name: 'FRP Walkway',

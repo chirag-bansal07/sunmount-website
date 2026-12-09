@@ -70,7 +70,7 @@ export default function Accessories() {
             Each rail line needs an end clamp at both ends of the row and a mid clamp between every pair of modules,
             each with its SS 304 bolt and rail nut. Roof fixings (rivets or self-drilling screws) and EPDM are counted from the rail
             length and the fixing spacing for the site&apos;s wind zone. Send the module layout and the team works out the
-            bill of quantities with the quotation. See the{' '}
+            bill of quantities with the quotation: <Link to="/contact?bom=1" className="acc-inline">request a detailed BOM</Link>. See the{' '}
             <Link to="/tin-shed-solar-structure" className="acc-inline">solar structure for tin shed</Link> guide for the
             installation sequence and <Link to="/solar-structure-price" className="acc-inline">solar structure price</Link> for
             system rates.

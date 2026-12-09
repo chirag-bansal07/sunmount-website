@@ -38,7 +38,7 @@ const Offers = () => {
             for <span style={{ color: 'var(--aluminum-light)' }}>Infinity.</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', lineHeight: 1.7 }}>
-            Six promises that define every project we deliver — across India and 50+ countries worldwide.
+            Six promises that define every project we deliver — for solar projects all over India. Export enquiries welcome.
           </p>
         </m.div>
 

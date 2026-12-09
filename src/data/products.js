@@ -477,7 +477,7 @@ export const PRODUCTS = [
           { label: 'Mesh Size',       value: '38 × 38 mm' },
           { label: 'Top Surface',     value: 'Meniscus (anti-slip)' },
           { label: 'Rib Thickness',   value: '6 – 5 mm' },
-          { label: 'Resin',           value: 'Isophthalic Polyester · UV Non FR' },
+          { label: 'Resin',           value: 'Isophthalic polyester · UV-stabilised · fire-retardant (UL 94 V-0)' },
           { label: 'Color',           value: 'Yellow — RAL 1004' },
           { label: 'Panel Size',      value: '310 mm × 20/25 mm × 3660 mm' },
           { label: 'Material',        value: 'Fibre-Reinforced Polymer (FRP)' },

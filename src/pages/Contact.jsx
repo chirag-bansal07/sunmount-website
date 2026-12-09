@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { ArrowRightIcon } from '../components/icons'
 import { m } from 'framer-motion'
 import useSeo from '../hooks/useSeo'
@@ -21,6 +22,17 @@ const REQUIREMENTS = [
   { value: 'other',  label: 'Other / General Consultation' },
 ]
 
+// Extra details for a detailed BOM (bill of materials) request
+const BOM_FIELDS = [
+  { name: 'roofType',  label: 'Roof type', options: ['Trapezoidal metal sheet (tin shed)', 'Standing seam metal roof', 'Asbestos / cement sheet', 'RCC flat roof', 'Other'] },
+  { name: 'roofSheet', label: 'Sheet profile and purlin spacing', placeholder: 'e.g. crest pitch 200 mm, purlins at 1.2 m' },
+  { name: 'module',    label: 'Module make, wattage and size', placeholder: 'e.g. 550 Wp, 2279 x 1134 x 35 mm' },
+  { name: 'orientation', label: 'Panel orientation', options: ['Portrait', 'Landscape', 'Not sure'] },
+  { name: 'systemKw',  label: 'System size (kWp)', type: 'number', placeholder: 'e.g. 250' },
+  { name: 'site',      label: 'Site location (city, state / country)', placeholder: 'e.g. Ludhiana, Punjab' },
+]
+const BOM_EMPTY = Object.fromEntries(BOM_FIELDS.map(f => [f.name, '']))
+
 // Above the fold: slide only, never opacity 0, so the H1 (LCP) paints from the prerendered HTML
 const fadeUp = { hidden:{y:28}, show:{y:0,transition:{duration:0.7,ease:[0.16,1,0.3,1]}} }
 
@@ -29,6 +41,14 @@ const Contact = () => {
   const [form, setForm]       = useState({ name:'', company:'', email:'', phone:'', requirement:'', message:'', botcheck:false })
   const [status, setStatus]   = useState('idle') // idle | loading | sent | error
   const [errorMsg, setErrorMsg] = useState('')
+  const [bom, setBom]         = useState(false)
+  const [bomData, setBomData] = useState(BOM_EMPTY)
+  const [params]              = useSearchParams()
+  // /contact?bom=1 (linked from the accessories page) opens the BOM details
+  // Opened after hydration (not at first render) so it matches the prerendered HTML.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { if (params.get('bom')) setBom(true) }, [params])
+  const handleBom = e => setBomData(p => ({ ...p, [e.target.name]: e.target.value }))
 
   const handleChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }))
 
@@ -45,13 +65,17 @@ const Contact = () => {
         body: JSON.stringify({
           access_key: import.meta.env.VITE_WEB3FORMS_KEY || 'ce080276-f9f7-4b7d-a791-f2553f5da3ee',
           botcheck: form.botcheck, // honeypot — Web3Forms rejects the submission if a bot ticks it
-          subject: `New Enquiry from ${form.name} — ${requirementLabel}`,
+          subject: `${bom ? 'BOM request' : 'New Enquiry'} from ${form.name} — ${requirementLabel}`,
           from_name: form.name,
           email: form.email,
           phone: form.phone || '—',
           company: form.company || '—',
           requirement: requirementLabel,
           message: form.message || '—',
+          ...(bom ? {
+            detailed_bom_requested: 'Yes',
+            ...Object.fromEntries(BOM_FIELDS.map(f => [f.label, bomData[f.name] || '—'])),
+          } : {}),
         }),
       })
       const data = await res.json()
@@ -146,6 +170,34 @@ const Contact = () => {
                   </select>
                 </div>
 
+
+                <div style={{ padding:'1rem 1.1rem', background:'var(--bg-elevated)', border:'1px solid var(--border-subtle)' }}>
+                  <label htmlFor="contact-bom" style={{ display:'flex', gap:'0.7rem', alignItems:'flex-start', cursor:'pointer', color:'var(--text-primary)', fontSize:'0.92rem', lineHeight:1.5 }}>
+                    <input id="contact-bom" type="checkbox" checked={bom} onChange={e => setBom(e.target.checked)} style={{ marginTop:'0.25rem', accentColor:'var(--sun-orange)' }} />
+                    <span><strong>I need a detailed BOM</strong> (bill of materials with rail, clamp, fastener and EPDM quantities for my roof)</span>
+                  </label>
+                  {bom && (
+                    <div style={{ display:'grid', gap:'1rem', marginTop:'1.1rem' }}>
+                      <p style={{ color:'var(--text-secondary)', fontSize:'0.88rem', lineHeight:1.65, margin:0 }}>
+                        The more of this you share, the closer the BOM is to the final quantities. Roof drawings or photos can be sent by reply to our email or on WhatsApp.
+                      </p>
+                      {BOM_FIELDS.map(f => (
+                        <div key={f.name}>
+                          <label htmlFor={`bom-${f.name}`} style={{ display:'block', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.68rem', letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--aluminum-mid)', marginBottom:'0.5rem' }}>{f.label}</label>
+                          {f.options ? (
+                            <select id={`bom-${f.name}`} name={f.name} value={bomData[f.name]} onChange={handleBom} style={{ ...inputStyle, cursor:'pointer' }} onFocus={e => e.target.style.borderColor='var(--sun-orange)'} onBlur={e => e.target.style.borderColor='var(--border-subtle)'}>
+                              <option value="">Select…</option>
+                              {f.options.map(o => <option key={o} value={o}>{o}</option>)}
+                            </select>
+                          ) : (
+                            <input id={`bom-${f.name}`} name={f.name} type={f.type || 'text'} placeholder={f.placeholder} value={bomData[f.name]} onChange={handleBom} style={inputStyle} onFocus={e => e.target.style.borderColor='var(--sun-orange)'} onBlur={e => e.target.style.borderColor='var(--border-subtle)'} {...(f.type === 'number' ? { min: 1, inputMode: 'decimal' } : {})} />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 <div>
                   <label style={{ display:'block', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.68rem', letterSpacing:'0.15em', textTransform:'uppercase', color:'var(--aluminum-mid)', marginBottom:'0.5rem' }} htmlFor="contact-message">Message / Project Details</label>
                   <textarea id="contact-message" name="message" rows={5} placeholder="Describe your project — roof type, number of panels, location..."
@@ -178,7 +230,7 @@ const Contact = () => {
               { label:'OPENING HOURS', lines:['Monday – Saturday: 9:00 am – 6:00 pm','Sunday: closed'] },
               { label:'PHONE',        lines:BUSINESS.phones.map(p => ({ text: p.display, href: `tel:${p.tel}`, note: p.whatsapp ? ' (WhatsApp)' : '' })) },
               { label:'EMAIL',        lines:[{ text: BUSINESS.email, href: `mailto:${BUSINESS.email}` }] },
-              { label:'SUPPLY COVERAGE', lines:['Pan India','International — All Over World'] },
+              { label:'SUPPLY COVERAGE', lines:['Pan India','International — export enquiries welcome (Bangladesh, Sri Lanka, UAE / Middle East, Thailand)'] },
             ].map((item, i) => (
               <div key={i} style={{ padding:'1.8rem', background:'var(--bg-elevated)', border:'1px solid var(--border-subtle)', borderLeft:'2px solid var(--sun-orange)' }}>
                 <div style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.65rem', letterSpacing:'0.2em', color:'var(--sun-orange)', marginBottom:'0.6rem' }}>// {item.label}</div>
@@ -200,7 +252,7 @@ const Contact = () => {
             <div style={{ padding:'1.8rem', background:'var(--bg-elevated)', border:'1px solid var(--border-subtle)' }}>
               <div style={{ fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.65rem', letterSpacing:'0.2em', color:'var(--aluminum-mid)', marginBottom:'1rem' }}>// CERTIFICATIONS</div>
               <div style={{ display:'flex', gap:'0.75rem', flexWrap:'wrap' }}>
-                {['ISO Certified','TÜV Certified','MSME Registered','Made in India'].map(c => (
+                {['ISO Certified','MSME Registered','Made in India'].map(c => (
                   <span key={c} style={{ padding:'0.3rem 0.75rem', background:'rgba(255,107,26,0.08)', border:'1px solid var(--border-accent)', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.65rem', letterSpacing:'0.1em', color:'var(--sun-orange-bright)', textTransform:'uppercase' }}>{c}</span>
                 ))}
               </div>
