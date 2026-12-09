@@ -7,9 +7,13 @@ import useSeo from '../hooks/useSeo'
 
 const BADGES = [
   { src: '/badge-iso.webp', alt: 'ISO 9001 certified', w: 200, h: 200, title: 'ISO 9001', text: 'Quality management system certified to ISO 9001.' },
-  { src: '/badge-tuv.webp', alt: 'TÜV SÜD certified', w: 200, h: 200, title: 'TÜV SÜD', text: 'Products independently certified by TÜV SÜD.' },
   { src: '/badge-msme.webp', alt: 'MSME registered', w: 180, h: 88, title: 'MSME', text: 'Registered Indian MSME manufacturer.' },
   { src: '/badge-makeindia.webp', alt: 'Make in India', w: 200, h: 91, title: 'Make in India', text: 'Designed and manufactured in Sirsa, Haryana.' },
+]
+
+const CERTS = [
+  { std: 'ISO 9001:2015 (quality management)', no: 'KSRQS2505469220', by: 'KSR Certification LLP', until: '20 May 2028' },
+  { std: 'ISO 45001:2018 (occupational health and safety)', no: '305025052063HS', by: 'QRO', until: '19 May 2028' },
 ]
 
 const FACTS = [
@@ -20,7 +24,8 @@ const FACTS = [
   ['Founder and Managing Director', 'Vikas Bansal'],
   ['Factory address', BUSINESS.addressLine],
   ['Working hours', BUSINESS.hoursText],
-  ['Supply', 'Across India and to international projects'],
+  ['Supply', 'Solar projects all over India; export enquiries welcome'],
+  ['Factory capacity', '100 MWp of structures a month'],
 ]
 
 export default function About() {
@@ -35,9 +40,9 @@ export default function About() {
           Sunmount Solutions Private Limited is a solar mounting structure manufacturer based in Sirsa, Haryana, India.
           Under the SunMount® brand the company designs and makes aluminium solar structures for sheet roofs: Mono Rail,
           Mini Rail and Long Rail systems, Standing Seam clamps, the Inclined System and FRP walkways, together with the
-          clamps and stainless steel fasteners that complete them. The structures are ISO 9001 and TÜV SÜD certified,
-          rated for winds up to 200 km/h, and supplied to EPC contractors, installers and distributors across India
-          and abroad.
+          clamps and stainless steel fasteners that complete them. The structures are ISO 9001 certified,
+          rated for winds up to 200 km/h, and supplied to EPC contractors, installers and distributors for solar
+          projects all over India. The factory has a capacity of 100 MWp of structures a month, and export enquiries are welcome.
         </p>
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
           <Link to="/products" className="btn-primary">See the products <ArrowRightIcon /></Link>
@@ -92,6 +97,18 @@ export default function About() {
           </ul>
         </section>
 
+        <section>
+          <h2>Certificates</h2>
+          <table className="ab-facts">
+            <caption className="sr-only">Management system certificates held by Sunmount Solutions Private Limited</caption>
+            <thead><tr><th scope="col">Standard</th><th scope="col">Certificate no.</th><th scope="col">Issued by</th><th scope="col">Valid until</th></tr></thead>
+            <tbody>
+              {CERTS.map(c => <tr key={c.no}><th scope="row">{c.std}</th><td>{c.no}</td><td>{c.by}</td><td>{c.until}</td></tr>)}
+            </tbody>
+          </table>
+          <p>Scope: solar mounting structures and solutions, and trading and installation of glass fibre reinforced polymer (FRP) products. Certificates are issued to Sunmount Solutions Private Limited, Sirsa, Haryana.</p>
+        </section>
+
         <section className="ab-team">
           <div>
             <h2>The team</h2>
@@ -116,8 +133,16 @@ export default function About() {
           <h2>Where SunMount supplies</h2>
           <p>
             Material is dispatched from Sirsa to projects across India, including Haryana, Punjab and
-            Rajasthan, and exported to international projects. For a quotation, send the roof type, system size in kW and
+            Rajasthan. Export enquiries are welcome from Bangladesh, Sri Lanka, UAE / Middle East and Thailand (see <Link to="/export">export terms</Link>). For a quotation, send the roof type, system size in kW and
             the site location.
+          </p>
+        </section>
+
+        <section>
+          <h2>Group companies</h2>
+          <p>
+            Sunmount Solutions Private Limited works alongside its group companies, <strong>Sunmount Composites Private Limited</strong>{' '}
+            and <strong>Sunmount Metals Pvt Ltd</strong>.
           </p>
         </section>
 
@@ -174,6 +199,7 @@ export default function About() {
         .ab-facts{width:100%;max-width:860px;border-collapse:collapse;font-size:.95rem}
         .ab-facts th,.ab-facts td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--border-subtle);vertical-align:top}
         .ab-facts th{color:var(--text-muted);font-weight:600;width:38%}
+        .ab-facts thead th{width:auto;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
         .ab-facts td{color:var(--text-primary)} .ab-facts a{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--border-accent);text-underline-offset:3px}
         @media(max-width:900px){.ab-team{grid-template-columns:1fr}}
       `}</style>

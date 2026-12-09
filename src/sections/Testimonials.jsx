@@ -23,7 +23,7 @@ const REVIEWS = [
     name: 'Rahul Garg', role: 'Director', company: 'Garg Solar EPC, Ludhiana', rating: 5,
   },
   {
-    quote: 'Best solar mounting manufacturer in India. The Long Rail system for our factory shed projects is perfect — minimal roof penetrations and very high wind resistance. TÜV SÜD certification gave our clients complete confidence.',
+    quote: 'Best solar mounting manufacturer in India. The Long Rail system for our factory shed projects is perfect — minimal roof penetrations and very high wind resistance.',
     name: 'Vikram Choudhary', role: 'Founder', company: 'Choudhary Solar Systems, Rajasthan', rating: 5,
   },
 ]

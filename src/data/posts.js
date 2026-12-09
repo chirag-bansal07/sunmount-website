@@ -106,6 +106,7 @@ const BODIES = [
   },
   {
     slug: 'solar-mounting-structure-for-metal-roof',
+    introLink: { to: '/tin-shed-solar-structure', label: 'solar structure for tin shed' },
     intro: 'Trapezoidal metal sheets — often called tin-shed roofs — cover most factories, warehouses and sheds in India, and they are among the best surfaces for rooftop solar. The right mounting structure depends on three things: how the panels are oriented, how much clearance you need under them, and whether the structure should fix to the roof sheet or to the purlins below it.',
     sections: [
       {
@@ -258,7 +259,7 @@ const BODIES = [
       {
         h2: 'Made in India',
         p: [
-          'SunMount designs and manufactures its mounting systems in Sirsa, Haryana — aluminium rails, standing seam clamps, inclined structures and FRP walkways, ISO 9001 and TÜV SÜD certified and rated up to 200 km/h. Local manufacturing shortens lead times and lets structures be engineered for Indian roofs and wind zones.',
+          'SunMount designs and manufactures its mounting systems in Sirsa, Haryana — aluminium rails, standing seam clamps, inclined structures and FRP walkways, ISO 9001 certified and rated up to 200 km/h. Local manufacturing shortens lead times and lets structures be engineered for Indian roofs and wind zones.',
         ],
       },
     ],

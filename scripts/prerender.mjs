@@ -76,6 +76,15 @@ const OFFER_BASE = {
   availability: 'https://schema.org/InStock',
   itemCondition: 'https://schema.org/NewCondition',
   seller: ORG_REF,
+  // Same policy as the Organization block and /faq; Google reads it from the offer.
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: 'IN',
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 7,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+  },
 }
 // One price per watt-peak (src/data/prices.js), as an Offer with a unit price.
 const unitOffer = (price, url) => ({
@@ -117,6 +126,8 @@ function productJsonLd(product, meta) {
   const url = `${SITE_URL}/products/${product.slug}`
   const specValue = (v, label) => v.specs.find(s => s.label.toLowerCase().includes(label))?.value
   const props = v => v.specs.map(s => ({ '@type': 'PropertyValue', name: s.label, value: s.value }))
+  // Google needs the property named in variesBy on every variant: "100 mm", "70 mm Pro", "Ultra".
+  const sizeOf = v => v.name.replace(/^(mono|mini)rail\s*|^(standing seam|long rail)\s*/i, '').replace(/(\d+)\s*mm/i, '$1 mm').trim() || v.name
   const variant = v => ({
     '@type': 'Product',
     name: v.name,
@@ -126,6 +137,7 @@ function productJsonLd(product, meta) {
     image: variantImages(v).length ? variantImages(v) : images.length ? images : SITE_URL + DEFAULT_OG_IMAGE,
     brand: { '@type': 'Brand', name: 'SunMount' },
     additionalProperty: props(v),
+    size: sizeOf(v),
     offers: unitOffer(price.variants[v.id].price, `${url}#${v.id}`),
   })
   // A ProductGroup needs an offer on every variant: use it only when at least
@@ -145,7 +157,6 @@ function productJsonLd(product, meta) {
     manufacturer: ORG_REF,
     countryOfOrigin: 'IN',
     category: 'Solar PV mounting structure',
-    audience: { '@type': 'BusinessAudience', name: 'EPC contractors, solar installers and building owners' },
   }
   const material = specValue(first, 'material')
   if (material) base.material = material
@@ -313,7 +324,7 @@ const mdLink = routePath => `${SITE_URL}/${MD_FILES.get(routePath)}`
 const llms = [
   '# Sunmount Solutions Private Limited',
   '',
-  "> Indian manufacturer of aluminium solar PV mounting structures. ISO 9001 & TÜV SÜD certified Mono Rail, Mini Rail, Long Rail and Standing Seam systems engineered for wind loads up to 200 km/h, supplied across India and 50+ countries. Factory in Sirsa, Haryana.",
+  "> Indian manufacturer of aluminium solar PV mounting structures. ISO 9001 certified Mono Rail, Mini Rail, Long Rail and Standing Seam systems engineered for wind loads up to 200 km/h, supplied to solar projects all over India; export enquiries welcome. Factory in Sirsa, Haryana.",
   '',
   'Sunmount (brand name SunMount®) designs and manufactures rooftop solar mounting systems: Mono Rail, Mini Rail and Long Rail aluminium rail systems for trapezoidal metal roofs, Standing Seam clamps (zero roof drilling), an Inclined System for flat and low-pitch roofs, FRP maintenance walkways, and the clamps, bolts and EPDM tape that complete each system. Every content page below has a Markdown twin (same URL with .md) and the whole site is in llms-full.txt.',
   '',
@@ -324,12 +335,12 @@ const llms = [
   `- Company: ${BUSINESS.legalName} (brand: SunMount®), CIN ${BUSINESS.cin}, GSTIN ${BUSINESS.gstin}. Founder and Managing Director: Vikas Bansal.`,
   `- Factory: ${BUSINESS.addressLine}, India. Open ${BUSINESS.hoursText}. Google Maps: ${BUSINESS.mapsUrl}`,
   `- Indicative prices (per watt-peak, updated ${PRICES_UPDATED}): Mini Rail ${systemPrice('mini-rail')}, Mono Rail ${systemPrice('mono-rail')}, Standing Seam ${systemPrice('standing-seam')}, Long Rail ${systemPrice('long-rail')}. Details: ${SITE_URL}/solar-structure-price`,
-  '- Certifications: ISO 9001, TÜV SÜD certified products, MSME registered, Made in India.',
+  '- Certifications: ISO 9001, MSME registered, Made in India.',
   '- Wind rating: rail and standing seam systems up to 200 km/h design wind speed; Inclined System up to 170 km/h.',
   '- Materials: aluminium 6063 T6 rails and clamps (anodized or non-anodized), SS 304 fasteners, EPDM seals; FRP walkways in pultruded fibre-reinforced polymer.',
   '- Module fit: all standard PV modules with 30, 35 or 40 mm frames, portrait or landscape depending on the system.',
   '- Roof types: trapezoidal metal (tin shed), standing seam, asbestos cement (purlin-mounted), flat and low-pitch roofs.',
-  '- Customers: EPC contractors, solar installers, distributors and building owners across India and international projects.',
+  '- Customers: EPC contractors, solar installers, distributors and building owners for solar projects all over India; export enquiries welcome.',
   '',
   '## Pages',
   '',

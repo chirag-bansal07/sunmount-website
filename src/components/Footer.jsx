@@ -32,14 +32,13 @@ const Footer = () => (
             ))}
           </ul>
           <p style={{ fontSize:'0.88rem', color:'var(--text-muted)', lineHeight:1.7, maxWidth:280, marginBottom:'1.5rem' }}>
-            India's indigenous solar PV mounting manufacturer. ISO 9001 & MSME registered. TÜV SÜD certified. Supplying across the globe.
+            India's indigenous solar PV mounting manufacturer. ISO 9001 & MSME registered. Supplying solar projects all over India; export enquiries welcome.
           </p>
           {/* Badge grid — 2 × 2 */}
           <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'1rem', alignItems:'center', marginTop:'0.5rem', maxWidth:220 }}>
             {[
               { src:'/badge-makeindia.webp', alt:'Make in India', h: 90, iw: 200, ih: 91 },
               { src:'/badge-iso.webp',       alt:'ISO 9001',      h: 80, iw: 200, ih: 200 },
-              { src:'/badge-tuv.webp',       alt:'TÜV SÜD',      h: 80, iw: 200, ih: 200 },
               { src:'/badge-msme.webp',      alt:'MSME',          h: 90, iw: 180, ih: 88 },
             ].map(({ src, alt, h, iw, ih }) => (
               <div key={alt} style={{ display:'flex', justifyContent:'center', alignItems:'center' }}>
@@ -108,7 +107,6 @@ const Footer = () => (
         <div style={{ display:'flex', gap:'1rem', fontFamily:"'JetBrains Mono', 'JetBrains Mono Fallback', monospace", fontSize:'0.68rem', letterSpacing:'0.1em', color:'var(--text-muted)' }}>
           <span>ISO 9001 CERTIFIED</span>
           <span style={{ color:'var(--aluminum-edge)' }}>·</span>
-          <span>TÜV SÜD CERTIFIED</span>
           <span style={{ color:'var(--aluminum-edge)' }}>·</span>
           <span>MSME REGISTERED</span>
         </div>

@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import CountrySelect from './CountrySelect'
 
 const BADGES = [
   { src: '/badge-makeindia.webp', alt: 'Make in India',      title: 'Made in India',      extraH: 0, w: 200, h: 91  },
   { src: '/badge-iso.webp',       alt: 'ISO 9001 Certified', title: 'ISO 9001 Certified', extraH: 0, w: 200, h: 200 },
-  { src: '/badge-tuv.webp',       alt: 'TÜV SÜD Certified', title: 'TÜV SÜD Certified',  extraH: 0, w: 200, h: 200 },
   { src: '/badge-msme.webp',      alt: 'MSME Registered',    title: 'MSME Registered',    extraH: 0, w: 180, h: 88  },
 ]
 
@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { to: '/',         label: 'Home'          },
   { to: '/products', label: 'Products'      },
   { to: '/about',    label: 'About'         },
+  { to: '/export',   label: 'Export'        },
   { to: '/#why',     label: 'Why Sunmount'  },
   { to: '/blog',     label: 'Blog'          },
   { to: '/contact',  label: 'Contact Us'    },
@@ -90,7 +91,7 @@ const Navbar = () => {
             className="nav-desktop"
             style={{
               display: 'flex',
-              gap: '2.8rem',
+              gap: 'clamp(1.1rem, 2.2vw, 2.8rem)',
               alignItems: 'center',
               flex: 1,
               justifyContent: 'center',
@@ -151,6 +152,8 @@ const Navbar = () => {
             ))}
           </div>
 
+          <CountrySelect />
+
           {/* ── MOBILE TOGGLE ── */}
           <button
             ref={toggleRef}
@@ -197,6 +200,7 @@ const Navbar = () => {
                 {l.label}
               </Link>
             ))}
+            <CountrySelect id="country-select-mobile" fullWidth />
           </div>
         )}
       </nav>

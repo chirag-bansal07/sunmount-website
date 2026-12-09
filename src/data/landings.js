@@ -76,6 +76,7 @@ const BODIES = [
           ],
         },
         systems: ['mono-rail', 'mini-rail', 'long-rail', 'standing-seam'],
+        links: [{ to: '/products/long-rail', label: 'long rail solar structure' }],
       },
       {
         h2: 'Aluminium solar structure price per watt',
@@ -132,7 +133,7 @@ const BODIES = [
       {
         h2: 'Manufacturer in Sirsa, Haryana',
         p: [
-          'Sunmount Solutions Private Limited designs and manufactures these structures at its works on Bajekan Road, Sirsa, Haryana. The company is ISO 9001 certified, its products are TÜV SÜD certified, and it is MSME registered. Structures are supplied to EPC contractors, installers and distributors across India and to projects abroad.',
+          'Sunmount Solutions Private Limited designs and manufactures these structures at its works on Bajekan Road, Sirsa, Haryana. The company is ISO 9001 certified and MSME registered. Structures are supplied to EPC contractors, installers and distributors across India and to projects abroad.',
         ],
         links: [{ to: '/about', label: 'About the SunMount factory' }, { to: '/products/accessories', label: 'Clamps, rail nuts, SS bolts and EPDM' }],
       },
@@ -200,7 +201,7 @@ const BODIES = [
           'On a standing seam roof, SunMount clamps slide over the raised seam and are tightened with grub screws. Nothing passes through the sheet, so there are no holes to seal and the roof manufacturer\'s warranty is not disturbed. Clamps are made for 55 mm, 70 mm (Type 1 and Type 2) and 100 mm seams.',
           'On a trapezoidal tin sheet, Mono Rail can be fixed with structural adhesive instead of rivets where the owner does not want any penetration. Long Rail on existing screw lines adds no new holes either: it reuses the holes that already fix the sheet to the purlin.',
         ],
-        links: [{ to: '/products/standing-seam', label: 'Standing Seam solar clamps' }, { to: '/blog/standing-seam-solar-mounting-without-drilling', label: 'Solar on standing seam roofs without drilling' }],
+        links: [{ to: '/products/standing-seam', label: 'standing seam solar clamp' }, { to: '/blog/standing-seam-solar-mounting-without-drilling', label: 'Solar on standing seam roofs without drilling' }],
       },
       {
         h2: 'Installation steps on a trapezoidal tin shed',
@@ -346,7 +347,7 @@ const BODIES = [
           'Trapezoidal metal sheets cover most factories and warehouses in India. A rail system sits low on the sheet, adds little weight and installs quickly. Mono Rail carries portrait panels, Mini Rail carries landscape panels, and Long Rail fixes to the purlins where wind loads are high.',
         ],
         systems: ['mono-rail', 'mini-rail', 'long-rail'],
-        links: [{ to: '/tin-shed-solar-structure', label: 'Solar structure for tin shed and metal roofs' }],
+        links: [{ to: '/tin-shed-solar-structure', label: 'solar structure for tin shed' }, { to: '/products/mini-rail', label: 'mini rail solar structure' }],
       },
       {
         h2: 'Standing seam, asbestos and low-pitch roofs',
@@ -401,6 +402,79 @@ const BODIES = [
       { q: 'How long does a solar mounting structure last?', a: 'It should last as long as the panels, which carry 25-year warranties. Aluminium does not rust, and SS 304 fasteners with EPDM seals keep fixings tight and watertight over that period.' },
       { q: 'How much does a solar mounting structure cost?', a: 'Aluminium rail structures for metal roofs cost roughly {min} to {max} per Wp of system size depending on the rail type, before taxes and freight.' },
       { q: 'Does SunMount make structures for RCC roofs or ground mount?', a: 'The SunMount catalogue covers sheet roofs: Mono Rail, Mini Rail, Long Rail, Standing Seam clamps, the Inclined System and FRP walkways. For an RCC roof or ground-mount requirement, contact the team with the project details.' },
+    ],
+  },
+  /* ── E. Export ───────────────────────────────────────────────── */
+  {
+    path: '/export',
+    label: 'MANUFACTURER AND EXPORTER · SIRSA, INDIA',
+    intro: 'SunMount is an aluminium solar mounting structure manufacturer and exporter in Sirsa, Haryana, India. Sunmount Solutions Private Limited makes Mono Rail, Mini Rail, Long Rail, Standing Seam, Inclined and FRP walkway systems in its own factory, with a capacity of 100 MWp of structures a month, and ships them in 20 ft containers. Export enquiries are welcome from Bangladesh, Sri Lanka, the UAE and Middle East, and Thailand.',
+    sections: [
+      {
+        h2: 'Export terms at a glance',
+        table: {
+          head: ['Item', 'Detail'],
+          rows: [
+            ['Manufacturer', 'Sunmount Solutions Private Limited, Bajekan Road, Sirsa, Haryana 125055, India'],
+            ['Factory capacity', '100 MWp of structures a month'],
+            ['Minimum order', '1 MWp'],
+            ['Lead time', '3-4 weeks from order confirmation'],
+            ['Price basis', 'Ex-warehouse Sirsa; indicative export prices in your currency (choose your country at the top of the page), final quotation per order'],
+            ['Packing', 'About 1.5 MWp of Long Rail, or about 4 MWp of Mono Rail / Mini Rail, per 20 ft container'],
+            ['Target markets', 'Bangladesh, Sri Lanka, UAE / Middle East, Thailand'],
+            ['Quality system', 'ISO 9001:2015 (certificate KSRQS2505469220) and ISO 45001:2018 (certificate 305025052063HS)'],
+          ],
+        },
+        links: [{ to: '/about', label: 'About the SunMount factory and certificates' }],
+      },
+      {
+        h2: 'Products we export',
+        p: ['Every system is extruded aluminium 6063-T6 with SS 304 fasteners and EPDM seals, rated for design wind speeds up to 200 km/h (Inclined System 170 km/h). Full specifications are on each product page.'],
+        table: {
+          head: ['System', 'Roof and panel layout', 'Fixing', 'Wind rating'],
+          rows: [
+            ['Mono Rail', 'Trapezoidal metal sheet, portrait', 'Sheet crest, rivet + EPDM tape or adhesive', '200 km/h'],
+            ['Mini Rail', 'Trapezoidal metal sheet, landscape', 'Sheet crest, rivet + EPDM tape', '200 km/h'],
+            ['Long Rail', 'Industrial and asbestos roofs, landscape', 'Purlin, self-drilling screws', '200 km/h'],
+            ['Standing Seam', 'Standing seam metal roofs', 'Clamp on the seam, grub screws; no roof drilling', '200 km/h'],
+            ['Inclined System', 'Tilted array, portrait, south-facing', 'Self-drilling screws or J-bolts', '170 km/h'],
+            ['FRP Walkway', 'Maintenance walkway between panel rows', 'See the product page', 'n/a'],
+          ],
+        },
+        systems: ['mono-rail', 'mini-rail', 'long-rail', 'standing-seam'],
+        links: [{ to: '/products', label: 'All SunMount solar mounting systems' }, { to: '/products/accessories', label: 'Clamps, rail nuts, SS bolts and EPDM' }],
+      },
+      {
+        h2: 'Price, lead time and packing',
+        p: [
+          'Export prices are ex-warehouse Sirsa. Use the country selector at the top of the page to see the indicative price per kWp in your currency, converted at the current exchange rate. The final rate depends on the system, finish, quantity and wind zone, so send the system, the quantity in MWp and the destination port, and the sales team replies with a quotation.',
+          'The minimum order is 1 MWp. Production and dispatch take 3-4 weeks from order confirmation. A 20 ft container carries about 1.5 MWp of Long Rail or about 4 MWp of Mono Rail or Mini Rail.',
+        ],
+        prices: true,
+        links: [{ to: '/solar-structure-price', label: 'Indian price per watt for reference' }],
+      },
+      {
+        h2: 'Documents and quality',
+        p: ['The factory holds ISO 9001:2015 quality management and ISO 45001:2018 occupational health and safety certificates, and supplies product datasheets with every enquiry. Commercial invoice, packing list and export paperwork are prepared for each shipment; ask the sales team if your port or buyer needs additional documents.'],
+      },
+      {
+        h2: 'Target markets',
+        p: ['SunMount is talking to buyers in Bangladesh, Sri Lanka, the UAE and wider Middle East, and Thailand. Sheet-roof factories, warehouses and commercial buildings in these markets use the same trapezoidal and standing seam roofs the range was designed for. The company supplies solar projects all over India today, and export enquiries are welcome.'],
+      },
+      {
+        h2: 'Send an export enquiry',
+        p: ['Use the enquiry form or WhatsApp with the system you need, the quantity in MWp, the destination port and your target date. The sales team is available Monday to Saturday, 9:00 am to 6:00 pm India time.'],
+        links: [{ to: '/contact', label: 'Export enquiry form' }, { to: '/tin-shed-solar-structure', label: 'Solar structure for tin shed and metal roofs' }, { to: '/aluminium-solar-structure', label: 'Aluminium solar structure: alloy, sizes and prices' }],
+      },
+    ],
+    faq: [
+      { q: 'What is the minimum export order?', a: 'The minimum order is 1 MWp of structures.' },
+      { q: 'What is the lead time for export orders?', a: 'Production and dispatch take 3-4 weeks from order confirmation.' },
+      { q: 'How are export prices quoted?', a: 'Prices are ex-warehouse Sirsa, India. Choose your country with the selector at the top of the page to see indicative prices per kWp in your currency; the final quotation depends on the system, finish, quantity and wind zone.' },
+      { q: 'How much fits in one container?', a: 'About 1.5 MWp of Long Rail, or about 4 MWp of Mono Rail or Mini Rail, fits in a 20 ft container.' },
+      { q: 'Which countries does SunMount export to?', a: 'Export enquiries are welcome from Bangladesh, Sri Lanka, the UAE and Middle East, and Thailand. SunMount supplies solar projects all over India.' },
+      { q: 'What is the factory capacity?', a: 'The factory in Sirsa, Haryana makes 100 MWp of mounting structures a month.' },
+      { q: 'Which certificates does SunMount hold?', a: 'ISO 9001:2015 quality management (certificate KSRQS2505469220) and ISO 45001:2018 occupational health and safety (certificate 305025052063HS).' },
     ],
   },
 ]

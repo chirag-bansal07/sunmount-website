@@ -295,7 +295,7 @@ const Products = () => (
         </h2>
         <p style={{ color:'var(--text-secondary)', fontSize:'1rem', lineHeight:1.7 }}>
           Five precision-engineered mounting systems — plus heavy-duty FRP walkways for safe
-          rooftop access. From trapezoidal sheets to standing seam, all rated for 200 km/h winds.
+          rooftop access. From trapezoidal sheets to standing seam, rated up to 200 km/h (Inclined System 170 km/h).
         </p>
       </m.div>
 

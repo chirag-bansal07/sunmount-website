@@ -6,7 +6,7 @@ import { m, useScroll, useTransform } from 'framer-motion'
 const STATS = [
   { num:'75+',  label:'Years Combined Experience' },
   { num:'10K+', label:'Successful Installations' },
-  { num:'50+',  label:'Global Locations Served' },
+  { num:'100 MWp', label:'Monthly Capacity' },
 ]
 
 const slideLeft  = { hidden:{opacity:0,x:-40}, show:{opacity:1,x:0,transition:{duration:0.75,ease:[0.16,1,0.3,1]}} }

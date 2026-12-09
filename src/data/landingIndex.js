@@ -38,4 +38,12 @@ export const LANDING_INDEX = [
     description: 'Solar mounting structure types for Indian roofs: tin shed, standing seam, asbestos, RCC, ground and carport. Which structure fits each roof, compared in one table.',
     updated: '2026-11-13',
   },
+  {
+    path: '/export',
+    linkText: 'Export',
+    title: 'Aluminium Solar Mounting Structure Manufacturer & Exporter – India | SunMount',
+    h1: 'Aluminium Solar Mounting Structure Manufacturer and Exporter, India',
+    description: 'Aluminium solar mounting structure manufacturer and exporter in India: 100 MWp a month, minimum order 1 MWp, 3-4 week lead time, shipped by 20 ft container.',
+    updated: '2026-12-09',
+  },
 ].map(l => ({ ...l, description: fillPrices(l.description) }))

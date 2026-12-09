@@ -44,7 +44,7 @@ export default function BlogPost() {
         </div>
         <h1>{post.title}</h1>
         {post.summary && <p className="post-summary"><strong>In short:</strong> {post.summary}</p>}
-        <p className="post-intro">{post.intro}</p>
+        <p className="post-intro">{post.intro}{post.introLink && <> See our <Link to={post.introLink.to}>{post.introLink.label}</Link> guide.</>}</p>
         {post.sections.map(s => <Section key={s.h2} s={s} />)}
 
         {post.links?.length > 0 && (

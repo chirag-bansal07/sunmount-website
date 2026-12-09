@@ -152,7 +152,7 @@ export default function Products() {
               Aluminium Solar <span className="gradient-text">Mounting Structures</span>
             </h1>
             <p className="prod-subp" style={{ color:'var(--text-secondary)', marginTop:'0.75rem', maxWidth:580, fontSize:'0.92rem', lineHeight:1.7 }}>
-              Six aluminium mounting systems — ISO 9001 &amp; TÜV SÜD certified, rated up to 200 km/h.
+              Six aluminium mounting systems — ISO 9001 certified, rated up to 200 km/h.
               Select a system, then choose the model variant that suits your project.
             </p>
             <nav aria-label="Product pages" className="prod-pages">
